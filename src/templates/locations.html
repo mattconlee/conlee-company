@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, sechead, crumbs with context %}
+{% block main %}
+<section class="phero phero-plain">
+<div class="wrap phero-in">
+{{ crumbs([('Home', root + 'index.html'), ('Company', root + 'about.html'), ('Locations', None)]) }}
+<h1>Nine offices. Licensed in 46 states.</h1>
+<p class="lead">Each office has its own leadership, preconstruction, operations and self-perform crews. Company-wide groups for safety, VDC, finance and the Federal Group support them all.</p>
+</div>
+</section>
+
+<section class="sec" style="padding-top:clamp(40px,5vw,64px)">
+<div class="wrap">
+<div class="map-box">{{ usmap('offices', 'omap') }}</div>
+<ul class="map-legend" style="margin:14px 0 clamp(40px,5vw,64px)"><li><span class="lg lg-off"></span>Conlee office</li><li><span class="lg lg-nolic"></span>Not licensed</li></ul>
+<div class="offices">
+{% for o in OFFICES %}
+<article class="office" id="{{ o.id }}">
+{% if o.hq %}<span class="tag tag-blue hq-tag">Headquarters</span>{% endif %}
+<h2 style="font-size:1.1875rem">{{ o.label }}</h2>
+<address>{{ o.addr }}<br>{{ o.zip }}</address>
+<dl><dt>Office leader</dt><dd>{{ o.lead }}</dd><dt>Staff</dt><dd class="tnum">{{ o.staff }}</dd><dt>Focus</dt><dd>{{ o.focus }}</dd></dl>
+<div class="office-f"><a class="link tnum" href="tel:+1{{ o.phone|replace('(', '')|replace(')', '')|replace(' ', '')|replace('-', '') }}">{{ ico('i-phone') }}{{ o.phone }}</a><a class="link" href="contact.html#office={{ o.id }}">{{ ico('i-mail') }}Contact</a></div>
+</article>
+{% endfor %}
+</div>
+</div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="lc-h">
+<div class="wrap">
+{{ sechead('Where we are licensed', 'Active general contractor licenses or registrations in 46 states and the District of Columbia.', 'lc-h', ('Licensing details', 'qualifications.html#licenses')) }}
+<ul class="statelist">{% for s in STATES %}<li{% if s.ab in UNLICENSED %} class="no"{% endif %}>{{ s.name }}{% if s.ab in UNLICENSED %}<span class="vh"> (not licensed)</span>{% endif %}</li>{% endfor %}</ul>
+</div>
+</section>
+{% endblock %}

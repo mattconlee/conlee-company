@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, sechead, phero, pcard with context %}
+{% block main %}
+{{ phero('Six markets, each with its own specialists', 'Hospitals, schools, plants, public buildings, federal facilities and data centers each carry their own codes, regulators and risks. We staff every market with leaders who have spent their careers in it.', 'aerial-campus', [('Home', root + 'index.html'), ('Markets', None)], facts=[('$1.2B', 'Annual volume, 2025'), ('64', 'Projects under construction'), ('78%', 'Repeat-client volume'), ('2,400+', 'Projects completed since 1962')]) }}
+
+<section class="sec">
+<div class="wrap">
+<div class="mlist">
+{% for m in MARKETS %}
+<article class="mrow" id="{{ m.slug }}">
+<a class="mrow-img" href="markets/{{ m.slug }}.html" tabindex="-1" aria-hidden="true">{{ img(m.img, '', '(max-width: 760px) 100vw, 40vw') }}</a>
+<div class="mrow-b">
+<p class="pcard-meta">{{ m.sub }}</p>
+<h2><a href="markets/{{ m.slug }}.html">{{ m.name }}</a></h2>
+<p>{{ m.short }}</p>
+<p class="mrow-stat"><strong class="tnum">{{ m.stat[0] }}</strong> {{ m.stat[1] }}</p>
+<ul class="taglist" aria-label="Building types">{% for t in m.types[:4] %}<li class="tag">{{ t }}</li>{% endfor %}</ul>
+<a class="link" href="markets/{{ m.slug }}.html">{{ m.name }} experience{{ arrow() }}</a>
+</div>
+</article>
+{% endfor %}
+</div>
+</div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="mix-h">
+<div class="wrap split split-5-7">
+<div>
+<h2 id="mix-h">A balanced portfolio</h2>
+<p class="lead" style="margin-top:16px">No single market accounts for more than a third of our work. That balance keeps our teams busy through market cycles, and keeps the specialists you meet in the interview on your project.</p>
+<p class="muted small">Share of 2025 construction volume ($1.2 billion) by market.</p>
+</div>
+<figure class="chart" data-chartwrap>
+<figcaption><strong>2025 volume by market</strong><span>Percent of $1.2 billion</span></figcaption>
+{{ bar_chart(MIXROWS, '%', None, 'Share of 2025 construction volume by market: healthcare 31%, education 18%, industrial 17%, mission critical 16%, government 9%, federal 9%', 'mix', '{:.0f}', 35, 140) }}
+<div class="chart-tip" hidden></div>
+<details class="chart-table"><summary>Show as table</summary>
+<table class="tbl"><thead><tr><th scope="col">Market</th><th scope="col" class="num">Share</th><th scope="col" class="num">Approx. volume</th></tr></thead><tbody>{% for k, v in MIX %}<tr><th scope="row">{{ MARKET_NAMES[k] }}</th><td class="num">{{ v }}%</td><td class="num">${{ (1200 * v / 100)|round|int }}M</td></tr>{% endfor %}</tbody></table>
+</details>
+</figure>
+</div>
+</section>
+{% endblock %}

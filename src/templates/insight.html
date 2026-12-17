@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, crumbs with context %}
+{% block main %}
+<section class="phero phero-plain" style="padding-bottom:40px">
+<div class="wrap phero-in">
+{{ crumbs([('Home', root + 'index.html'), ('Insights', root + 'insights.html'), (a.cat, None)]) }}
+<div class="art-h">
+<p class="eyebrow">{{ a.cat }}</p>
+<h1 style="font-size:clamp(2rem,1.3rem + 2.4vw,3.25rem)">{{ a.t }}</h1>
+<p class="lead" style="margin-top:20px">{{ a.d }}</p>
+<p class="art-meta"><span>{{ a.by }}</span><span>{{ a.date }}</span><span>{{ a.mins }} min read</span></p>
+</div>
+</div>
+</section>
+<div class="wrap art-img">{{ img(a.img, '', '(max-width: 1100px) 100vw, 1100px', lazy=False) }}</div>
+<section class="sec">
+<div class="wrap">
+<div class="art-body">
+{% for h, p in a.body %}{% if not loop.first %}<h2>{{ h }}</h2>{% endif %}<p>{% if loop.first %}<strong style="font-weight:640">{{ h }}.</strong> {% endif %}{{ p }}</p>{% endfor %}
+<hr style="border:0;border-top:1px solid var(--line);margin:48px 0 32px">
+<div class="contact-card"><span class="avatar" aria-hidden="true">{{ a.by.split(',')[0].split(' ')[0][0] }}{{ a.by.split(',')[0].split(' ')[-1][0] }}</span><div><h3>{{ a.by.split(',')[0] }}</h3><p>{{ a.by.split(', ', 1)[1] }}</p></div></div>
+</div>
+</div>
+</section>
+<section class="sec sec-alt" aria-labelledby="more-h">
+<div class="wrap">
+<h2 id="more-h" style="font-size:1.5rem;margin-bottom:28px">More insights</h2>
+<div class="igrid">{% for o in INSIGHTS if o.slug != a.slug %}<article class="icard"><a href="{{ root }}insights/{{ o.slug }}.html"><div class="icard-img">{{ img(o.img, '', '(max-width: 700px) 100vw, 33vw') }}</div><p class="icard-meta">{{ o.cat }} <span aria-hidden="true">·</span> {{ o.mins }} min read</p><h3>{{ o.t }}</h3></a></article>{% endfor %}</div>
+</div>
+</section>
+{% endblock %}

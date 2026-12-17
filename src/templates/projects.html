@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, sechead, phero, pcard with context %}
+{% block main %}
+{{ phero('Projects', 'Hospitals, schools, plants, public safety buildings, federal facilities and data centers, delivered under every major contract model. Filter by market, delivery method, region or status.', 'cranes-many', [('Home', root + 'index.html'), ('Projects', None)], facts=[('2,400+', 'Projects completed since 1962'), ('64', 'Under construction today'), ('$3.1B', 'Contracted backlog'), ('21', 'States with active projects')]) }}
+
+<div class="xbar" data-explorer-bar>
+<div class="wrap xbar-in">
+<div class="chips" role="group" aria-label="Filter by market">
+<button type="button" class="chip on" data-xf="market" data-v="all" aria-pressed="true">All <span class="n">{{ P|length }}</span></button>
+{% for m in MARKETS %}<button type="button" class="chip" data-xf="market" data-v="{{ m.slug }}" aria-pressed="false">{{ MARKET_NAMES[m.slug] }} <span class="n">{{ P|selectattr('market', 'equalto', m.slug)|list|length }}</span></button>{% endfor %}
+</div>
+<div class="xbar-r">
+<label class="vh" for="xf-delivery">Delivery method</label>
+<select class="in" id="xf-delivery" data-xsel="delivery"><option value="all">All delivery methods</option>{% for d in P|map(attribute='delivery')|unique|sort %}<option>{{ d }}</option>{% endfor %}</select>
+<label class="vh" for="xf-region">Region</label>
+<select class="in" id="xf-region" data-xsel="region"><option value="all">All regions</option>{% for r in REGIONS %}<option>{{ r }}</option>{% endfor %}</select>
+<label class="vh" for="xf-status">Status</label>
+<select class="in" id="xf-status" data-xsel="status"><option value="all">Any status</option><option>Completed</option><option>Under construction</option></select>
+<div class="seg" role="group" aria-label="View"><button type="button" data-view="grid" aria-pressed="true">{{ ico('i-grid') }}Grid</button><button type="button" data-view="map" aria-pressed="false">{{ ico('i-map') }}Map</button></div>
+</div>
+</div>
+</div>
+
+<section class="sec" style="padding-top:0" aria-label="Project results">
+<div class="wrap" data-explorer>
+<p class="xcount" aria-live="polite"><strong data-xn>{{ P|length }}</strong> <span data-xl>projects</span> <button type="button" class="btn btn-quiet btn-sm" data-xreset hidden>Clear filters</button></p>
+<div class="pgrid" data-xgrid>
+{% for p in P %}{{ pcard(p, '', 'h2') }}{% endfor %}
+</div>
+<div class="map-box" data-xmap hidden>{{ usmap('full', 'xmap') }}<div class="map-tip" data-tip-el hidden></div></div>
+<div class="xempty" data-xempty hidden><p><strong>No projects match these filters.</strong></p><p class="muted">Try a different combination, or <button type="button" class="btn btn-quiet btn-sm" data-xreset>clear all filters</button></p></div>
+</div>
+</section>
+{% endblock %}

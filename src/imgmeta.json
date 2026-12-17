@@ -1,0 +1,174 @@
+{
+"hero-night": [
+2400,
+1867
+],
+"cranes-dusk": [
+2400,
+1349
+],
+"cranes-sunset": [
+1600,
+1151
+],
+"crane-sky": [
+2000,
+1333
+],
+"cranes-glass": [
+2000,
+1333
+],
+"towers-bw": [
+2400,
+1600
+],
+"steel-blue": [
+1600,
+2400
+],
+"steel-frame": [
+1600,
+2400
+],
+"cranes-many": [
+1600,
+1067
+],
+"aerial-site": [
+2000,
+1333
+],
+"aerial-campus": [
+2000,
+1125
+],
+"aerial-urban": [
+1600,
+1200
+],
+"aerial-bldg": [
+1600,
+900
+],
+"laydown": [
+1600,
+1068
+],
+"concrete-cols": [
+1600,
+1200
+],
+"rebar-inspect": [
+1600,
+1063
+],
+"mat-foundation": [
+1600,
+1201
+],
+"crew-slab": [
+1600,
+1067
+],
+"mixer": [
+1600,
+1067
+],
+"dusk-site": [
+1600,
+2133
+],
+"crane-top": [
+1600,
+1065
+],
+"hc-exterior": [
+1600,
+1064
+],
+"hc-modern": [
+1600,
+1065
+],
+"hc-or": [
+1600,
+1067
+],
+"ed-modern": [
+1600,
+1200
+],
+"ed-campus": [
+1600,
+1068
+],
+"ed-library": [
+1600,
+1200
+],
+"ind-line": [
+1600,
+1067
+],
+"ind-plant": [
+1600,
+999
+],
+"ind-warehouse": [
+1600,
+1067
+],
+"ind-aerial": [
+1600,
+1200
+],
+"gov-courthouse": [
+1600,
+2314
+],
+"gov-atrium": [
+1600,
+1067
+],
+"fed-brick": [
+1600,
+1067
+],
+"fed-hangar": [
+1600,
+2134
+],
+"dc-corridor": [
+1600,
+1067
+],
+"dc-hall": [
+1600,
+920
+],
+"dc-white": [
+1600,
+2000
+],
+"dc-aerial": [
+1600,
+900
+],
+"facade-concrete": [
+1600,
+2133
+],
+"facade-gray": [
+1600,
+1067
+],
+"vdc-model": [
+1600,
+1067
+],
+"plan-review": [
+1600,
+1067
+]
+}

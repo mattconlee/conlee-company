@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, sechead, pcard, stats with context %}
+{% block main %}
+<section class="hero" aria-labelledby="hero-h">
+<div class="hero-media">{{ img('hero-night', '', '100vw', lazy=False, pos='72% 40%') }}</div>
+<div class="wrap hero-in">
+<div class="hero-copy">
+<p class="hero-kicker">General contractor and construction manager<span class="k2"> <span aria-hidden="true">·</span> Since 1962</span></p>
+<h1 id="hero-h">The builder behind hospitals, schools, plants and public buildings in 46 states.</h1>
+<p class="lead">The Conlee Company is a national general contractor and construction manager. For {{ CO.years }} years, owners have hired us when the cost, the schedule and the people inside the building all have to be right.</p>
+<div class="acts"><a class="btn btn-lg" href="contact.html">Start a project{{ arrow() }}</a><a class="btn btn-lg btn-ghost" href="qualifications.html">View our qualifications</a></div>
+</div>
+<a class="hero-now" href="projects.html#status=Under%20construction"><span class="pulse" aria-hidden="true"></span><span><strong>64 projects under construction</strong> in 21 states</span>{{ ico('i-chev-r') }}</a>
+</div>
+</section>
+
+<section class="proof" aria-label="Company at a glance">
+<div class="wrap"><dl class="proof-in">{% for v, l in PROOF %}<div><dt>{{ l }}</dt><dd class="tnum">{{ v }}</dd></div>{% endfor %}</dl></div>
+</section>
+
+<section class="sec" aria-labelledby="mk-h">
+<div class="wrap">
+{{ sechead('The buildings we build', 'We work in six markets where buildings are complex, regulated and occupied by people who depend on them. Each has its own dedicated leaders, estimators and superintendents.', 'mk-h', ('All markets', 'markets.html')) }}
+<div class="mtiles">
+{% for m in MARKETS %}
+<a class="mtile" href="markets/{{ m.slug }}.html">
+{{ img(m.img, '', '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw') }}
+<span class="mtile-b"><span class="mtile-t">{{ m.name }}</span><span class="mtile-s">{{ m.sub }}</span><span class="mtile-k"><strong class="tnum">{{ m.stat[0] }}</strong> {{ m.stat[1] }}</span></span>
+{{ ico('i-arrow', 'mtile-ar') }}
+</a>
+{% endfor %}
+</div>
+</div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="ct-h">
+<div class="wrap">
+{{ sechead('What owners can hold us to', 'Four measures we report to every client, and to every owner considering us, calculated the same way every year.', 'ct-h') }}
+<div class="cert">
+{% for c in CERTAINTY %}
+<div class="cert-i"><p class="cert-k tnum">{{ c.k }}</p><h3>{{ c.h }}</h3><p>{{ c.p }}</p></div>
+{% endfor %}
+</div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="pj-h">
+<div class="wrap">
+{{ sechead('Recent work', 'A selection of completed and active projects. The teams that delivered them are still at Conlee, and every owner listed will take a reference call.', 'pj-h', ('Explore all projects', 'projects.html')) }}
+{% set f = PBY['st-adrian-north-tower'] %}
+<article class="feature">
+<a class="feature-img" href="projects/{{ f.slug }}.html" tabindex="-1" aria-hidden="true">{{ img(f.img, '', '(max-width: 900px) 100vw, 60vw') }}</a>
+<div class="feature-b">
+<p class="pcard-meta">{{ MARKET_NAMES[f.market] }} <span aria-hidden="true">·</span> {{ f.city }}, {{ f.st }}</p>
+<h3><a href="projects/{{ f.slug }}.html">{{ f.name }}</a></h3>
+<p>{{ f.summary }}</p>
+<dl class="kv">{% for v, l in f.results[:3] %}<div><dt>{{ l }}</dt><dd class="tnum">{{ v }}</dd></div>{% endfor %}</dl>
+<p class="feature-foot"><span>{{ f.delivery }} <span aria-hidden="true">·</span> <span class="tnum">${{ f.value }}M</span> <span aria-hidden="true">·</span> <span class="tnum">{{ f.sf }}</span></span><a class="link" href="projects/{{ f.slug }}.html">Read the case study{{ arrow() }}</a></p>
+</div>
+</article>
+<div class="pgrid">
+{% for slug in ['volta-cell-module', 'harmon-ridge-hs', 'hyperscale-dc-b2'] %}{{ pcard(PBY[slug]) }}{% endfor %}
+</div>
+</div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="sv-h">
+<div class="wrap">
+{{ sechead('How we deliver', 'We deliver under every major contract model and will tell you which one we would choose for your project, and why.', 'sv-h', ('All services', 'services.html')) }}
+<div class="svc-grid">
+{% for s in SERVICES %}
+<a class="svc" href="services/{{ s.slug }}.html">{{ ico(s.icon, 'svc-i') }}<h3>{{ s.name }}</h3><p>{{ s.short }}</p><span class="svc-more">Learn more{{ arrow() }}</span></a>
+{% endfor %}
+</div>
+<div class="advisor-cta">
+<div class="advisor-cta-t"><h3>Not sure which delivery method fits?</h3><p>Answer five questions about design progress, priorities, procurement rules, complexity and staffing. The Delivery Method Advisor ranks CM at-risk, design-build, progressive design-build and hard bid for your project, with the reasons behind each.</p></div>
+<a class="btn btn-lg" href="delivery-methods.html">Open the Advisor{{ arrow() }}</a>
+</div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="map-h">
+<div class="wrap">
+{{ sechead('Nine offices, licensed in 46 states', 'Our project teams live where they build. Every office has its own preconstruction, operations and self-perform crews, backed by company-wide safety, VDC and finance groups.', 'map-h', ('Offices and licenses', 'locations.html')) }}
+<div class="mapwrap" data-mapwrap>
+<div class="map-ctl" role="group" aria-label="Show projects by market">
+<button type="button" class="chip on" data-mf="all" aria-pressed="true">All markets</button>
+{% for m in MARKETS %}<button type="button" class="chip" data-mf="{{ m.slug }}" aria-pressed="false">{{ m.name }}</button>{% endfor %}
+</div>
+<div class="map-box">{{ usmap('full', 'hmap') }}<div class="map-tip" data-tip-el hidden></div></div>
+<ul class="map-legend"><li><span class="lg lg-off"></span>Conlee office</li><li><span class="lg lg-feat"></span>Featured project (select to open)</li><li><span class="lg lg-dot"></span>Other completed project</li><li><span class="lg lg-nolic"></span>Not licensed</li></ul>
+</div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="sf-h">
+<div class="wrap band-grid">
+<div>
+<h2 id="sf-h">A safety record owners can verify</h2>
+<p class="lead">Our recordable incident rate is about a quarter of the construction industry average. We publish it, along with our EMR and DART rates, and we prequalify every trade partner on the same measures.</p>
+{{ stats([(CO.emr, 'Experience modification rate (EMR), 2025'), (CO.trir, 'Total recordable incident rate, 2025'), (CO.dart, 'Days away, restricted or transferred rate, 2025')], 'stats-inv') }}
+<a class="link link-inv" href="safety.html">How our safety program works{{ arrow() }}</a>
+</div>
+<figure class="chart chart-inv" data-chartwrap>
+<figcaption><strong>Recordable incidents per 100 full-time workers</strong><span>Conlee 2025 vs. construction industry, 2023</span></figcaption>
+{{ bar_chart([('Conlee, 2025', 0.62, True), ('Industry, 2023', 2.3, False, 'about 2.3')], '', None, 'Total recordable incident rate: Conlee 0.62 in 2025; construction industry about 2.3 in 2023', 'hsf', '{:.2f}', 2.5, 132, '{:g}') }}
+<div class="chart-tip" hidden></div>
+<p class="src">Industry rate: U.S. Bureau of Labor Statistics, Survey of Occupational Injuries and Illnesses, construction sector, 2023 (about 2.3). Conlee rate covers all employee hours.</p>
+</figure>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="tp-h">
+<div class="wrap tp-grid">
+<div class="tp-intro">
+<h2 id="tp-h">For trade partners</h2>
+<p class="lead">We award about $780 million a year to specialty contractors. Prequalified firms get bid invitations that match their trades and regions, payment within seven days of owner payment and a team that plans the work with them.</p>
+<ul class="checks"><li>{{ ico('i-check') }}Prequalify online in about 45 minutes, and save your progress as you go</li><li>{{ ico('i-check') }}See every open package, pre-bid meeting and due date in one place</li><li>{{ ico('i-check') }}Grow with the Conlee Builders Academy mentor-protégé program</li></ul>
+<div class="acts"><a class="btn" href="prequalification.html">Prequalify your firm</a><a class="btn btn-line" href="bids.html">View the bid board</a></div>
+</div>
+<div class="duesoon" data-duesoon>
+<div class="duesoon-h"><h3>Bids due soon</h3><a class="link" href="bids.html">All {{ BIDS|length }} packages{{ arrow() }}</a></div>
+<ul>
+{% for b in (BIDS|sort(attribute='due'))[:4] %}
+<li><a href="bids.html#{{ b.id }}"><span class="ds-pkg">{{ b.pkg }}</span><span class="ds-prj">{{ b.project }} <span aria-hidden="true">·</span> {{ b.city }}, {{ b.st }}</span><span class="ds-due"><span><time datetime="{{ b.due }}" data-shift="{{ b.due }}" data-fmt="dt">{{ b.due|date(True) }}</time> {{ b.tz }}</span><span class="cd" data-countdown="{{ b.due }}" data-tz="{{ b.tz }}"></span></span></a></li>
+{% endfor %}
+</ul>
+</div>
+</div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="in-h">
+<div class="wrap">
+{{ sechead('Insights', 'Field notes from our leaders on delivery, cost, safety and risk.', 'in-h', ('All insights', 'insights.html')) }}
+<div class="igrid">
+{% for a in INSIGHTS[:3] %}
+<article class="icard"><a href="insights/{{ a.slug }}.html"><div class="icard-img">{{ img(a.img, '', '(max-width: 700px) 100vw, 33vw') }}</div><p class="icard-meta">{{ a.cat }} <span aria-hidden="true">·</span> {{ a.mins }} min read</p><h3>{{ a.t }}</h3><p>{{ a.d }}</p></a></article>
+{% endfor %}
+</div>
+</div>
+</section>
+{% endblock %}

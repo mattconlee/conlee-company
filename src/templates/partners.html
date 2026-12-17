@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, sechead, phero, faq, stats with context %}
+{% block main %}
+{{ phero('Working with Conlee', 'We award about $780 million a year to specialty contractors. Our best projects are built with trade partners who plan the work with us, so we make it simple to get qualified, find work and get paid.', 'laydown', [('Home', root + 'index.html'), ('Trade partners', None)], ctas=[('Prequalify your firm', root + 'prequalification.html', ''), ('View the bid board', root + 'bids.html', 'btn-ghost')], facts=[('$780M', 'Awarded to trade partners, 2025'), ('6,800', 'Prequalified firms'), ('22%', 'Of awards to small and diverse firms'), ('7 days', 'To pay you after the owner pays us')]) }}
+
+<section class="sec" aria-labelledby="pr-h">
+<div class="wrap">
+{{ sechead('From prequalification to payment', 'Four steps, and a Conlee contact for each one.', 'pr-h') }}
+<ol class="process">
+<li>{{ ico('i-shield') }}<h3>Prequalify</h3><p>Apply online with your safety, financial, insurance and project information. Save your progress and come back anytime.</p><span class="when">About 45 minutes · decision in about 10 business days</span></li>
+<li>{{ ico('i-mail') }}<h3>Get invited</h3><p>Receive bid invitations matched to your trades and regions, with documents in our online plan room.</p><span class="when">Renew every two years</span></li>
+<li>{{ ico('i-doc') }}<h3>Bid</h3><p>Attend pre-bid meetings, submit RFIs and bid against a clear scope sheet. On CM at-risk work, bids are opened with the owner.</p><span class="when">Bid results shared within 10 days</span></li>
+<li>{{ ico('i-hand') }}<h3>Build and get paid</h3><p>Pull planning with your foreman, site orientation and monthly pay applications through our online portal.</p><span class="when">Paid within 7 days of owner payment</span></li>
+</ol>
+</div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="rq-h">
+<div class="wrap">
+{{ sechead('What we look for', 'Our minimum requirements. Firms that do not yet meet them can still apply, and many grow into them through the Conlee Builders Academy.', 'rq-h') }}
+<div class="reqs">
+<div class="qcard" style="padding:28px"><h3 style="font-size:1.1875rem;margin-bottom:14px">Safety</h3><ul class="checks" style="margin:0">
+<li>{{ ico('i-check') }}<span>Three-year average EMR of 1.0 or lower, or an approved improvement plan</span></li>
+<li>{{ ico('i-check') }}<span>Three years of OSHA 300A logs with TRIR and DART rates</span></li>
+<li>{{ ico('i-check') }}<span>A written safety program and a named safety contact</span></li>
+<li>{{ ico('i-check') }}<span>OSHA 30 for supervisors and OSHA 10 for all field workers</span></li></ul></div>
+<div class="qcard" style="padding:28px"><h3 style="font-size:1.1875rem;margin-bottom:14px">Insurance and financial</h3><ul class="checks" style="margin:0">
+<li>{{ ico('i-check') }}<span>General liability of $1M per occurrence and $2M aggregate</span></li>
+<li>{{ ico('i-check') }}<span>Umbrella of $5M or more, depending on scope</span></li>
+<li>{{ ico('i-check') }}<span>Statutory workers' compensation; $1M employer's liability and auto</span></li>
+<li>{{ ico('i-check') }}<span>Financial statements, reviewed confidentially, plus bonding or default insurance enrollment</span></li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="dv-h">
+<div class="wrap split">
+<div>
+<h2 id="dv-h">Supplier diversity</h2>
+<p class="lead" style="margin-top:16px">We set participation goals on every public project and track them monthly, but the real work happens before bid day: outreach events, scope packages sized for smaller firms and mentoring that continues after award.</p>
+{{ stats([('22%', 'Of 2025 awards to small and diverse firms'), ('$171M', 'Awarded to certified firms, 2025'), ('140', 'Builders Academy graduates')]) }}
+</div>
+<div class="media media-wide">{{ img('mat-foundation', '', '(max-width: 900px) 100vw, 50vw') }}</div>
+</div>
+</section>
+
+<section class="sec sec-alt" id="academy" aria-labelledby="ac-h">
+<div class="wrap">
+{{ sechead('Conlee Builders Academy', 'A 16-week mentor-protégé program for small, emerging and diverse contractors, taught by Conlee estimators, safety managers and executives. Two cohorts a year, at no cost to participants.', 'ac-h') }}
+<div class="perks perks-4">{% for t, d in ACADEMY %}<div class="perk"><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+<div class="advisor-cta"><div class="advisor-cta-t"><h3>Next cohort begins March 2027</h3><p>Applications are open to firms in any trade with at least two years in business. Graduates receive a mentor on their first Conlee project.</p></div><a class="btn btn-lg" href="contact.html#topic=academy">Request an application{{ arrow() }}</a></div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="fq-h">
+<div class="wrap split split-5-7">
+<div><h2 id="fq-h">Trade partner questions</h2><p class="lead" style="margin-top:16px">Our trade partner team is in every office.</p><p><a class="link" href="mailto:{{ CO.email }}">Email the trade partner team{{ arrow() }}</a></p></div>
+{{ faq([('Do I need to be prequalified to bid?', 'For most projects, yes. Bid documents are issued to prequalified firms through our plan room. Some public projects are open to all bidders, as noted on the bid board.'), ('How long does prequalification take?', 'The online application takes about 45 minutes if you have your safety logs, financial statements and insurance certificate ready. Decisions usually come within 10 business days.'), ('What if my EMR is above 1.0?', 'Apply anyway. Our safety team will review your logs and may approve your firm under a safety improvement plan with clear milestones.'), ('Do you require bonds?', 'On many projects we enroll subcontracts in a subcontractor default insurance program instead of requiring bonds. Some public owners require bonds regardless; each bid package states its requirement.'), ('When do you pay?', 'Within seven days of receiving payment from the owner for your approved work. Retainage is reduced where the prime contract allows.')]) }}
+</div>
+</section>
+{% endblock %}

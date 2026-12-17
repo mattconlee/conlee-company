@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, sechead, crumbs, faq with context %}
+{% block main %}
+<section class="phero phero-plain">
+<div class="wrap phero-in">
+{{ crumbs([('Home', root + 'index.html'), ('Services', root + 'services.html'), ('Delivery Method Advisor', None)]) }}
+<h1>Delivery Method Advisor</h1>
+<p class="lead">Five questions that preconstruction executives ask owners in the first meeting. Change any answer and the ranking updates. It is a starting point for a conversation, not a procurement decision.</p>
+</div>
+</section>
+
+<section class="sec" style="padding-top:clamp(40px,5vw,64px)">
+<div class="wrap adv" data-advisor>
+<form class="adv-q" data-adv-form>
+{% for q in ADVQ %}
+<fieldset id="q-{{ q.id }}">
+<legend><span class="qn">Question {{ loop.index }} of {{ ADVQ|length }}</span>{{ q.q }}</legend>
+<p class="hint">{{ q.h }}</p>
+<div class="opts {{ 'opts-2' if q.o|length == 4 else '' }}">
+{% for v, t, d in q.o %}<label class="opt"><input type="radio" name="{{ q.id }}" value="{{ v }}"{% if v == q.def %} checked{% endif %}><span class="box"></span><span><strong>{{ t }}</strong><small>{{ d }}</small></span></label>{% endfor %}
+</div>
+</fieldset>
+{% endfor %}
+</form>
+<aside class="adv-r" aria-labelledby="adv-r-h">
+<div class="adv-r-h"><h2 id="adv-r-h">Your best fit</h2><p>Ranked by how well each method matches your answers.</p></div>
+<ol class="adv-list" data-adv-list aria-live="polite">
+{% for k, n in [('cmar', 'CM at-risk'), ('pdb', 'Progressive design-build'), ('db', 'Design-build (lump sum)'), ('dbb', 'Design-bid-build (hard bid)')] %}
+<li data-k="{{ k }}"><div class="adv-row"><strong>{{ n }}</strong><span class="sc" data-sc>–</span></div><div class="meter" aria-hidden="true"><i style="width:0"></i></div><p class="adv-why" data-why></p></li>
+{% endfor %}
+</ol>
+<div class="note note-warn" data-adv-gate hidden style="margin:0 26px 16px">{{ ico('i-alert') }}<span>Your procurement rules require a low-bid award. CM at-risk and design-build are possible only where your state statute authorizes alternative delivery for this project.</span></div>
+<div class="adv-r-f">
+<a class="btn" href="contact.html" data-adv-cta>Discuss this with our preconstruction team{{ arrow() }}</a>
+<button type="button" class="btn btn-line" data-adv-copy>{{ ico('i-copy') }}Copy a summary</button>
+<p>Scoring reflects Conlee's experience across 2,400 projects. Statutes and owner policies vary; confirm with counsel before you procure.</p>
+</div>
+</aside>
+</div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="tl-h">
+<div class="wrap">
+{{ sechead('How the schedules compare', 'An illustrative timeline for a $100 million building, from the start of design to substantial completion. Overlap is where alternative delivery saves time.', 'tl-h') }}
+<div class="qcard" style="padding:clamp(20px,3vw,36px)">
+<div class="tl" role="img" aria-label="Illustrative schedules: design-bid-build about 36 months, CM at-risk about 30 months, progressive design-build about 28 months, lump-sum design-build about 26 months.">
+{% for n, segs, tot in TIMELINES %}
+<div class="tl-row"><strong>{{ n }} <span class="muted tnum" style="font-weight:500">· {{ tot }} mo</span></strong><div class="tl-track">{% for c, a, b, l in segs %}<span class="tl-seg tl-{{ c }}" style="left:{{ (a / 36 * 100)|round(2) }}%;width:{{ ((b - a) / 36 * 100)|round(2) }}%" title="{{ l }}: months {{ a }}–{{ b }}"></span>{% endfor %}</div></div>
+{% endfor %}
+<div class="tl-row" aria-hidden="true"><span></span><div style="display:flex;justify-content:space-between;font-size:.8125rem;color:var(--muted)" class="tnum"><span>Month 0</span><span>12</span><span>24</span><span>36</span></div></div>
+</div>
+<div class="tl-legend" style="margin-top:20px"><span><i class="tl-d"></i>Design</span><span><i class="tl-p"></i>Bid, buyout and early procurement</span><span><i class="tl-c"></i>Construction</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="cmp-h">
+<div class="wrap">
+{{ sechead('Side by side', 'The tradeoffs owners weigh most, with the contract forms commonly used for each method.', 'cmp-h') }}
+{% include '_compare.html' %}
+</div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="fq-h">
+<div class="wrap split split-5-7">
+<div><h2 id="fq-h">Common questions</h2><p class="lead" style="margin-top:16px">About choosing and procuring a delivery method.</p><a class="link" href="insights/choosing-delivery.html">Read: how public owners should choose{{ arrow() }}</a></div>
+{{ faq([('Can we change delivery methods after design starts?', 'Yes, though the earlier the better. Owners often move from design-bid-build to CM at-risk at schematic design when cost or schedule risk becomes clear. The architect\'s contract may need amending.'), ('Is CM at-risk more expensive than hard bid?', 'The CM fee is usually comparable to a general contractor\'s markup, and preconstruction fees are modest. Owners typically recover them through fewer change orders, better buyout and a schedule that holds.'), ('What is a progressive design-build off-ramp?', 'A contract provision that lets the owner end the relationship after design and preconstruction if a GMP cannot be agreed, keeping the design documents to procure construction another way.'), ('Which delivery methods do federal agencies use?', 'USACE and NAVFAC commonly use two-phase design-build under FAR Part 36.3, and design-bid-build for simpler work. The VA uses both, plus IDIQ task orders.')]) }}
+</div>
+</section>
+{% endblock %}
+{% block data %}<script type="application/json" id="adv-data">{{ tojson(ADVDATA) }}</script>{% endblock %}

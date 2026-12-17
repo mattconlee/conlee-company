@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, crumbs with context %}
+{% block main %}
+<section class="phero phero-plain" style="padding-bottom:40px">
+<div class="wrap phero-in">
+{{ crumbs([('Home', root + 'index.html'), ('Privacy, terms and accessibility', None)]) }}
+<div class="art-h">
+<h1 style="font-size:clamp(2rem,1.3rem + 2.4vw,3.25rem)">Privacy, terms and accessibility</h1>
+<p class="lead" style="margin-top:20px">How this site handles your information, the terms for using it, and our commitment to making it usable for everyone.</p>
+<p class="art-meta"><span>Last updated December 1, 2026</span></p>
+</div>
+</div>
+</section>
+<section class="sec" style="padding-top:24px">
+<div class="wrap legal">
+<nav class="legal-nav" aria-label="On this page"><p class="eyebrow">On this page</p><ul><li><a href="#privacy">Privacy</a></li><li><a href="#terms">Terms of use</a></li><li><a href="#accessibility">Accessibility</a></li></ul></nav>
+<div class="legal-body">
+<div class="note">{{ ico('i-info') }}<span>This is a concept site. The Conlee Company and everything about it, including people, projects and figures, is fictional sample content created by Big Blue Web Services. Nothing you enter on this site is sent anywhere.</span></div>
+
+<section id="privacy" aria-labelledby="privacy-h">
+<h2 id="privacy-h">Privacy</h2>
+<p>We collect only what you choose to give us, and we use it only to respond to you.</p>
+<h3>What we collect</h3>
+<ul>
+<li><strong>Project inquiries.</strong> Your name, organization, contact details and project information, so the right office can respond.</li>
+<li><strong>Trade partner prequalification.</strong> Company, safety, financial, insurance and reference information, used only to evaluate your firm for Conlee work. Financial statements are reviewed by our risk team and are not shared with owners or other trade partners.</li>
+<li><strong>Job applications.</strong> Your resume and the information in your application, used only for hiring.</li>
+<li><strong>Bid alerts and intents to bid.</strong> Your email address and trades, used only to send bid information you asked for.</li>
+</ul>
+<h3>What stays on your device</h3>
+<p>To let you finish a prequalification application later, this site saves your progress in your browser's local storage on this device. It also remembers bid packages you have flagged and your prequalification ID. We use no advertising cookies and no third-party tracking.</p>
+<div class="legal-clear"><button type="button" class="btn btn-line btn-sm" data-clear-local>{{ ico('i-close') }}Clear data saved on this device</button><span class="small muted" data-clear-status role="status"></span></div>
+<h3>Sharing and retention</h3>
+<p>We do not sell personal information. We share it only with the Conlee employees who need it to respond, and with service providers bound to protect it. We keep inquiry and prequalification records for as long as the relationship is active and for seven years after, in line with our project record policy.</p>
+<h3>Your choices</h3>
+<p>You can ask to see, correct or delete the information we hold about you at any time. Write to <span class="nw">privacy@conleeco.example</span> or call <span class="nw">{{ CO.phone }}</span>.</p>
+</section>
+
+<section id="terms" aria-labelledby="terms-h">
+<h2 id="terms-h">Terms of use</h2>
+<p>By using this site, you agree to these terms.</p>
+<h3>Information on this site</h3>
+<p>Project descriptions, figures and qualifications are provided for general information. Statements of qualifications generated on this site reflect our standard information and do not replace a response to a specific solicitation.</p>
+<h3>Bid documents</h3>
+<p>The bid board lists packages for general awareness. Plan room documents are provided only to prequalified trade partners for preparing bids on the named project. An intent to bid does not create a contract or obligation for either party. Each bid is governed by the bid documents, addenda and subcontract for that project.</p>
+<h3>Prequalification</h3>
+<p>Prequalification does not guarantee an invitation to bid or an award. Indicative subcontract limits are estimates and are confirmed only after our risk team completes its review.</p>
+<h3>Ownership</h3>
+<p>The Conlee name, logo and steel-channel mark are trademarks of The Conlee Company. Photographs and text on this site may not be reused without permission.</p>
+</section>
+
+<section id="accessibility" aria-labelledby="accessibility-h">
+<h2 id="accessibility-h">Accessibility</h2>
+<p>We want everyone who works with us, including owners, trade partners, candidates and the public, to be able to use this site. Many of our clients are public agencies, and we hold our own site to the standard they are held to.</p>
+<h3>Our standard</h3>
+<p>We design and test this site to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA.</p>
+<h3>How we test</h3>
+<ul>
+<li>Automated testing of every page with axe-core, in light and dark color schemes.</li>
+<li>Keyboard-only testing of navigation, menus, filters, dialogs and multi-step forms.</li>
+<li>Testing on phones and tablets, and with reduced motion turned on.</li>
+<li>Color contrast checked for every text and background pair in our palette.</li>
+</ul>
+<h3>What to expect</h3>
+<ul>
+<li>A skip link on every page, visible keyboard focus and consistent navigation.</li>
+<li>Form errors that are announced, described in words and linked to the field.</li>
+<li>Charts and maps with text alternatives and data tables.</li>
+<li>Light and dark color schemes that follow your device setting.</li>
+</ul>
+<h3>Report a barrier</h3>
+<p>If anything on this site is hard to use, tell us and we will provide the information another way within two business days. Write to <span class="nw">accessibility@conleeco.example</span> or call <span class="nw">{{ CO.phone }}</span>.</p>
+</section>
+</div>
+</div>
+</section>
+{% endblock %}

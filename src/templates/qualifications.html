@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, sechead, phero, stats with context %}
+{% block main %}
+{{ phero('Qualifications Room', 'Everything a selection committee asks for, in one place: safety record, bonding, insurance, licenses, financial strength, key people and experience. Build a tailored statement of qualifications in minutes.', 'towers-bw', [('Home', root + 'index.html'), ('Qualifications', None)], ctas=[('Build a statement of qualifications', root + 'soq.html', ''), ('Request documents', '#docs', 'btn-ghost')]) }}
+
+<section class="sec">
+<div class="wrap qroom">
+<nav class="qnav" aria-label="Qualifications sections" data-qnav>
+<ul>
+<li><a href="#profile">Company profile</a></li>
+<li><a href="#safety">Safety record</a></li>
+<li><a href="#bonding">Bonding and insurance</a></li>
+<li><a href="#licenses">Licensing</a></li>
+<li><a href="#financial">Financial strength</a></li>
+<li><a href="#people">Key personnel</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#docs">Documents</a></li>
+</ul>
+<a class="btn btn-sm" href="soq.html">Build an SOQ</a>
+</nav>
+<div>
+<section class="qsec" id="profile" aria-labelledby="profile-h">
+<h2 id="profile-h">Company profile</h2>
+<p class="lead">The information requested in a standard contractor's qualification statement such as AIA A305, current as of December 2026.</p>
+<div class="tbl-wrap"><table class="tbl"><caption class="vh">Company profile</caption><tbody>
+<tr><th scope="row">Legal name</th><td>The Conlee Company, Inc.</td></tr>
+<tr><th scope="row">Founded</th><td>1962, Indianapolis, Indiana. Incorporated in Indiana.</td></tr>
+<tr><th scope="row">Ownership</th><td>100% employee-owned through an employee stock ownership plan (ESOP) since 2009</td></tr>
+<tr><th scope="row">Headquarters</th><td>320 N. Meridian Street, Suite 1400, Indianapolis, IN 46204</td></tr>
+<tr><th scope="row">Offices</th><td>{% for o in OFFICES %}{{ o.city }}, {{ o.st }}{{ ', ' if not loop.last }}{% endfor %}</td></tr>
+<tr><th scope="row">Employees</th><td class="tnum">1,150, including 420 craft professionals</td></tr>
+<tr><th scope="row">Services</th><td>Preconstruction, construction management at-risk, design-build, general contracting, self-perform construction, VDC</td></tr>
+<tr><th scope="row">Self-performed work</th><td>Concrete, structural steel erection, carpentry, selective demolition, general conditions</td></tr>
+<tr><th scope="row">NAICS codes</th><td class="tnum">236220 Commercial and institutional building · 236210 Industrial building · 238110 Poured concrete · 238120 Structural steel</td></tr>
+<tr><th scope="row">Federal registration</th><td>Active in SAM.gov. Unique entity ID and CAGE code provided in our SOQ.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="qsec" id="safety" aria-labelledby="safety-h">
+<h2 id="safety-h">Safety record</h2>
+<p class="lead">Five years of results from our OSHA 300A logs and workers' compensation experience rating, covering every Conlee employee hour.</p>
+<div class="split" style="gap:24px;align-items:stretch">
+<figure class="chart" data-chartwrap>
+<figcaption><strong>Total recordable incident rate</strong><span>Per 200,000 hours worked; dashed line is the construction industry rate</span></figcaption>
+{{ vbar_chart(SAFETY|map(attribute='y')|list|zip(SAFETY|map(attribute='trir')|list)|list, 'qtrir', 'Conlee total recordable incident rate 2021 to 2025, compared with the construction industry rate of about 2.3', '{:.2f}', '', 2.3, 'Industry about 2.3 (BLS, 2023)', 2.5, '{:g}') }}
+<div class="chart-tip" hidden></div>
+</figure>
+<div class="tbl-wrap" style="align-self:start"><table class="tbl"><caption class="vh">Safety statistics by year</caption>
+<thead><tr><th scope="col">Year</th><th scope="col" class="num">Hours</th><th scope="col" class="num">EMR</th><th scope="col" class="num">TRIR</th><th scope="col" class="num">DART</th></tr></thead>
+<tbody>{% for r in SAFETY|reverse %}<tr{% if loop.first %} class="hl"{% endif %}><th scope="row" class="tnum">{{ r.y }}</th><td class="num">{{ r.hrs }}</td><td class="num">{{ r.emr }}</td><td class="num">{{ '%.2f'|format(r.trir) }}</td><td class="num">{{ '%.2f'|format(r.dart) }}</td></tr>{% endfor %}</tbody>
+</table></div>
+</div>
+<div class="qgrid" style="margin-top:24px">
+<div class="qcard"><span class="v tnum">0</span><h3>Fatalities in company history</h3><p>Our serious-injury-and-fatality program focuses on the work most likely to cause one.</p></div>
+<div class="qcard"><span class="v tnum">100%</span><h3>Supervisors with OSHA 30</h3><p>Plus first aid, CPR and competent-person training for each foreman's trade.</p></div>
+<div class="qcard"><span class="v tnum">0.48</span><h3>Craft recordable rate, 2025</h3><p>For our own 420 concrete, steel and carpentry craft professionals.</p></div>
+</div>
+<p style="margin-top:20px"><a class="link" href="safety.html">How our safety program works{{ arrow() }}</a></p>
+</section>
+
+<section class="qsec" id="bonding" aria-labelledby="bonding-h">
+<h2 id="bonding-h">Bonding and insurance</h2>
+<p class="lead">Surety and insurance with A-rated carriers, sized for the largest projects we pursue.</p>
+<div class="qgrid">
+<div class="qcard"><span class="v tnum">{{ CO.bond_single }}</span><h3>Single-project bonding capacity</h3><p>Performance and payment bonds at 100% of contract value.</p></div>
+<div class="qcard"><span class="v tnum">{{ CO.bond_agg }}</span><h3>Aggregate bonding capacity</h3><p>Through an A.M. Best A+ (XV) rated surety.</p></div>
+<div class="qcard"><span class="v tnum">$100M</span><h3>Umbrella and excess liability</h3><p>Above primary general liability and auto limits.</p></div>
+</div>
+<div class="tbl-wrap" style="margin-top:24px"><table class="tbl"><caption class="vh">Insurance coverage</caption>
+<thead><tr><th scope="col">Coverage</th><th scope="col">Limits</th></tr></thead><tbody>
+<tr><th scope="row">Commercial general liability</th><td class="tnum">$2M per occurrence / $4M aggregate, per project</td></tr>
+<tr><th scope="row">Umbrella and excess liability</th><td class="tnum">$100M</td></tr>
+<tr><th scope="row">Professional liability (design-build)</th><td class="tnum">$10M per claim</td></tr>
+<tr><th scope="row">Contractor's pollution liability</th><td class="tnum">$10M</td></tr>
+<tr><th scope="row">Automobile liability</th><td class="tnum">$2M combined single limit</td></tr>
+<tr><th scope="row">Workers' compensation</th><td>Statutory; employer's liability $1M</td></tr>
+<tr><th scope="row">Subcontractor default insurance</th><td>Enrolled program covering trade partner default</td></tr>
+<tr><th scope="row">Wrap-up programs</th><td>Experienced with owner- and contractor-controlled insurance programs (OCIP and CCIP)</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="qsec" id="licenses" aria-labelledby="licenses-h">
+<h2 id="licenses-h">Licensing</h2>
+<p class="lead">Active general contractor licenses or registrations in 46 states and the District of Columbia. Not currently licensed in Alaska, Hawaii, Maine or Vermont.</p>
+<div class="map-box">{{ usmap('licenses', 'lmap') }}</div>
+<ul class="map-legend" style="margin:14px 0 24px"><li><span class="lg lg-lic"></span>Licensed</li><li><span class="lg lg-nolic"></span>Not licensed</li></ul>
+<details class="chart-table"><summary>Show all states as a list</summary>
+<ul class="statelist" style="margin-top:12px">{% for s in STATES %}<li{% if s.ab in UNLICENSED %} class="no"{% endif %}>{{ s.name }}{% if s.ab in UNLICENSED %}<span class="vh"> (not licensed)</span>{% endif %}</li>{% endfor %}</ul>
+</details>
+</section>
+
+<section class="qsec" id="financial" aria-labelledby="financial-h">
+<h2 id="financial-h">Financial strength</h2>
+<p class="lead">Steady growth, a strong balance sheet and a backlog that runs more than two and a half years ahead.</p>
+<div class="split" style="gap:24px;align-items:start">
+<figure class="chart" data-chartwrap>
+<figcaption><strong>Annual construction volume</strong><span>Billions of dollars, 2021–2025</span></figcaption>
+{{ vbar_chart(VOLUME, 'qvol', 'Annual construction volume grew from 0.82 billion dollars in 2021 to 1.2 billion dollars in 2025', '${:.2f}B', '', None, '', 1.25, '${:g}B') }}
+<div class="chart-tip" hidden></div>
+</figure>
+<div class="qgrid" style="grid-template-columns:1fr 1fr">
+<div class="qcard"><span class="v tnum">{{ CO.backlog }}</span><h3>Contracted backlog</h3></div>
+<div class="qcard"><span class="v tnum">$142M</span><h3>Net worth, FY2025</h3></div>
+<div class="qcard"><span class="v tnum">$96M</span><h3>Working capital, FY2025</h3></div>
+<div class="qcard"><span class="v tnum">10%</span><h3>Five-year annual growth</h3></div>
+</div>
+</div>
+<p class="note" style="margin-top:24px">{{ ico('i-lock') }}<span>Audited financial statements are available to owners under a confidentiality agreement. Use the document request below.</span></p>
+</section>
+
+<section class="qsec" id="people" aria-labelledby="people-h">
+<h2 id="people-h">Key personnel</h2>
+<p class="lead">The executives accountable for every Conlee project. Project-specific team résumés are included with each proposal.</p>
+<div class="leaders">{% for l in LEADERS %}<article class="leader"><div class="leader-h"><span class="avatar" aria-hidden="true">{{ l.n.split(' ')[0][0] }}{{ l.n.split(' ')[-1][0] }}</span><div><h3>{{ l.n }}</h3><p class="t">{{ l.t }}</p></div></div><p>{{ l.b }}</p><span class="yrs">{{ l.y }} years with Conlee</span></article>{% endfor %}</div>
+</section>
+
+<section class="qsec" id="experience" aria-labelledby="experience-h">
+<h2 id="experience-h">Experience</h2>
+<p class="lead">Representative projects from the last five years. Select a market to narrow the list, then add projects to a tailored SOQ.</p>
+<div class="map-ctl" role="group" aria-label="Filter experience by market" style="margin-bottom:16px" data-qx>
+<button type="button" class="chip on" data-v="all" aria-pressed="true">All</button>{% for m in MARKETS %}<button type="button" class="chip" data-v="{{ m.slug }}" aria-pressed="false">{{ MARKET_NAMES[m.slug] }}</button>{% endfor %}
+</div>
+<div class="tbl-wrap"><table class="tbl" data-qxt><caption class="vh">Representative projects</caption>
+<thead><tr><th scope="col">Project</th><th scope="col">Market</th><th scope="col">Delivery</th><th scope="col" class="num">Value</th><th scope="col" class="num">Completion</th></tr></thead>
+<tbody>{% for p in P %}<tr data-m="{{ p.market }}"><th scope="row"><a href="projects/{{ p.slug }}.html">{{ p.name }}</a><span class="muted small" style="display:block;font-weight:400">{{ p.client }} · {{ p.city }}, {{ p.st }}</span></th><td>{{ MARKET_NAMES[p.market] }}</td><td>{{ p.delivery }}</td><td class="num nw">${{ p.value }}M</td><td class="num nw">{{ p.year if p.status == 'Completed' else p.opens }}</td></tr>{% endfor %}</tbody>
+</table></div>
+<p style="margin-top:20px"><a class="btn" href="soq.html" data-qx-soq>Build an SOQ with these projects{{ arrow() }}</a></p>
+</section>
+
+<section class="qsec" id="docs" aria-labelledby="docs-h">
+<h2 id="docs-h">Documents</h2>
+<p class="lead">Build a statement of qualifications now, or request the documents your procurement team needs. We respond within one business day.</p>
+<div class="qgrid">
+<a class="qcard doc-card" href="soq.html">{{ ico('i-doc') }}<h3>Statement of qualifications</h3><p>Tailored to your market and projects. Print or save as PDF.</p><span class="link">Build now{{ arrow() }}</span></a>
+{% for t, d, v in [('AIA A305 qualification statement', 'Completed contractor qualification statement.', 'a305'), ('Surety letter', 'Bonding capacity letter addressed to your organization.', 'surety'), ('Certificate of insurance', 'Sample COI showing current limits.', 'coi'), ('Safety program summary', 'Program overview with five years of OSHA 300A data.', 'safety'), ('Audited financial statements', 'Available under a confidentiality agreement.', 'fin')] %}
+<button type="button" class="qcard doc-card" data-docreq="{{ v }}">{{ ico('i-lock' if v == 'fin' else 'i-download') }}<h3>{{ t }}</h3><p>{{ d }}</p><span class="link">Request{{ arrow() }}</span></button>
+{% endfor %}
+</div>
+</section>
+</div>
+</div>
+</section>
+
+<dialog class="dlg" id="docdlg" aria-labelledby="docdlg-h">
+<form method="dialog" class="dlg-h"><div><h2 id="docdlg-h">Request documents</h2><p>We will send them to you within one business day.</p></div><button class="dlg-x" value="cancel" aria-label="Close">{{ ico('i-close') }}</button></form>
+<form class="dlg-b form" data-docform novalidate>
+<fieldset><legend class="lbl" style="margin-bottom:10px">Documents</legend>
+<div class="opts opts-2">
+{% for t, v in [('AIA A305 qualification statement', 'a305'), ('Surety letter', 'surety'), ('Certificate of insurance', 'coi'), ('Safety program summary', 'safety'), ('Audited financial statements (NDA)', 'fin'), ('W-9', 'w9')] %}
+<label class="opt"><input type="checkbox" name="doc" value="{{ v }}"><span class="box"></span><span>{{ t }}</span></label>
+{% endfor %}
+</div></fieldset>
+<div class="grid2">
+<div class="fld"><label for="dr-name">Name <span class="req" aria-hidden="true">*</span></label><input class="in" id="dr-name" name="name" required autocomplete="name"><span class="err" id="dr-name-e"></span></div>
+<div class="fld"><label for="dr-org">Organization <span class="req" aria-hidden="true">*</span></label><input class="in" id="dr-org" name="org" required autocomplete="organization"><span class="err" id="dr-org-e"></span></div>
+</div>
+<div class="grid2">
+<div class="fld"><label for="dr-email">Work email <span class="req" aria-hidden="true">*</span></label><input class="in" id="dr-email" name="email" type="email" required autocomplete="email"><span class="err" id="dr-email-e"></span></div>
+<div class="fld"><label for="dr-proj">Project or solicitation</label><input class="in" id="dr-proj" name="proj" placeholder="e.g. RFQ 27-014, new patient tower"></div>
+</div>
+<div class="note">{{ ico('i-info') }}<span>Concept site: nothing you enter here is sent or stored.</span></div>
+<div class="acts" style="margin-top:4px"><button class="btn" type="submit">Send request</button></div>
+</form>
+</dialog>
+{% endblock %}

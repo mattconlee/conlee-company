@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, sechead, phero, stats with context %}
+{% block main %}
+{{ phero('Safety is how we plan the work, not a page in the manual', 'Every Conlee project starts with a plan to prevent the injuries that change lives. It is why our recordable rate is about a quarter of the industry average, and why owners and trade partners trust our sites.', 'crew-slab', [('Home', root + 'index.html'), ('Company', root + 'about.html'), ('Safety', None)], facts=[(CO.emr, 'Experience modification rate, 2025'), (CO.trir, 'Total recordable incident rate, 2025'), (CO.dart, 'DART rate, 2025'), ('2.6M', 'Hours worked, 2025')]) }}
+
+<section class="sec">
+<div class="wrap split split-5-7">
+<div>
+<h2>Five years of steady improvement</h2>
+<p class="lead" style="margin-top:16px">Our total recordable incident rate has fallen every year since 2021, while hours worked grew by half. We count every employee hour, field and office, and report the same way every year.</p>
+<p><a class="link" href="qualifications.html#safety">Full safety statistics{{ arrow() }}</a></p>
+</div>
+<figure class="chart" data-chartwrap>
+<figcaption><strong>Total recordable incident rate, 2021–2025</strong><span>Per 200,000 hours worked; dashed line is the construction industry rate</span></figcaption>
+{{ vbar_chart(SAFETY|map(attribute='y')|list|zip(SAFETY|map(attribute='trir')|list)|list, 'strir', 'Conlee total recordable incident rate fell from 0.94 in 2021 to 0.62 in 2025; the construction industry rate is about 2.3', '{:.2f}', '', 2.3, 'Industry about 2.3 (BLS, 2023)', 2.5, '{:g}') }}
+<div class="chart-tip" hidden></div>
+<details class="chart-table"><summary>Show as table</summary><table class="tbl"><thead><tr><th scope="col">Year</th><th scope="col" class="num">TRIR</th><th scope="col" class="num">DART</th><th scope="col" class="num">EMR</th></tr></thead><tbody>{% for r in SAFETY %}<tr><th scope="row">{{ r.y }}</th><td class="num">{{ '%.2f'|format(r.trir) }}</td><td class="num">{{ '%.2f'|format(r.dart) }}</td><td class="num">{{ r.emr }}</td></tr>{% endfor %}</tbody></table></details>
+<p class="src">Industry rate: U.S. Bureau of Labor Statistics, construction sector, 2023.</p>
+</figure>
+</div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="pg-h">
+<div class="wrap">
+{{ sechead('How the program works', 'Six commitments that apply on every Conlee site, to every Conlee employee and every trade partner.', 'pg-h') }}
+<div class="perks">
+<div class="perk">{{ ico('i-alert') }}<h3>Serious injury and fatality prevention</h3><p>We identify the high-energy work most likely to cause a life-altering injury, such as lifts, energized systems, trenches and work at height, and require a specific plan and a verified control for each.</p></div>
+<div class="perk">{{ ico('i-doc') }}<h3>Pre-task planning every day</h3><p>Every crew reviews its tasks, hazards and controls before work starts. Foremen sign, superintendents audit, and plans change when conditions do.</p></div>
+<div class="perk">{{ ico('i-hand') }}<h3>Stop-work authority for everyone</h3><p>Any person on a Conlee site can stop work they believe is unsafe, without consequence. We recognize the people who use it.</p></div>
+<div class="perk">{{ ico('i-shield') }}<h3>Trade partners held to our standard</h3><p>Prequalification reviews three years of EMR, TRIR and DART. Firms above our thresholds work under an improvement plan with our safety team.</p></div>
+<div class="perk">{{ ico('i-school') }}<h3>Training that matches the work</h3><p>OSHA 30 for every supervisor, OSHA 10 for every craft worker, and competent-person training for scaffolds, excavations, rigging and fall protection.</p></div>
+<div class="perk">{{ ico('i-users') }}<h3>Health and well-being</h3><p>Heat illness prevention, hydration and rest plans, plus confidential mental health resources for every worker on our sites, including trade partners.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="sp-h">
+<div class="wrap split">
+<div>
+<h2 id="sp-h">Specialized programs</h2>
+<p class="lead" style="margin-top:16px">Some environments carry their own rules. Our teams are trained and staffed for them.</p>
+</div>
+<div class="demands" style="grid-template-columns:1fr">
+<div style="padding-left:0;border-left:0"><h3>Federal projects</h3><p>Accident prevention plans and activity hazard analyses under USACE EM 385-1-1, with site safety and health officers on every federal project.</p></div>
+<div style="padding-left:0;border-left:0"><h3>Occupied hospitals</h3><p>Infection control risk assessments, interim life safety measures and utility shutdown procedures written with each hospital's infection prevention and facilities teams.</p></div>
+<div style="padding-left:0;border-left:0"><h3>Live data centers and plants</h3><p>Methods of procedure, lockout/tagout and energized-work permits reviewed by the owner's operations team before any change.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="ld-h">
+<div class="wrap band-grid">
+<div>
+<h2 id="ld-h">Accountability starts at the top</h2>
+<p class="lead">Our senior vice president of safety reports directly to the CEO, and every executive's compensation includes safety results. Leaders walk sites every month with superintendents and foremen.</p>
+</div>
+<div class="contact-card" style="background:rgb(255 255 255/.05);border-color:rgb(255 255 255/.15)"><span class="avatar" aria-hidden="true" style="background:var(--blue)">TS</span><div><h3>Tom Szymanski</h3><p style="color:#AEBBD0">SVP, Safety &amp; Risk · Certified Safety Professional · 21 years with Conlee</p></div></div>
+</div>
+</section>
+{% endblock %}

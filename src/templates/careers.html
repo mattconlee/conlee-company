@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, sechead, phero with context %}
+{% block main %}
+{{ phero('Build something that lasts. Own part of the company that builds it.', 'Conlee is 100% employee-owned. Every full-time employee earns shares in the company, works on projects that matter to their communities and learns from people who came up through the field.', 'concrete-cols', [('Home', root + 'index.html'), ('Company', root + 'about.html'), ('Careers', None)], ctas=[('See open positions', '#jobs', ''), ('Early careers', '#early', 'btn-ghost')]) }}
+
+<section class="sec" aria-labelledby="wy-h">
+<div class="wrap">
+{{ sechead('Why people stay at Conlee', 'Our average project manager has been here more than six years. Here is some of what keeps them.', 'wy-h') }}
+<div class="perks">
+<div class="perk">{{ ico('i-chart') }}<h3>Employee ownership</h3><p>Shares contributed every year at no cost to you, on top of a 401(k) with a company match.</p></div>
+<div class="perk">{{ ico('i-school') }}<h3>Conlee University</h3><p>Structured training for every role, from project engineer bootcamp to superintendent and executive leadership programs.</p></div>
+<div class="perk">{{ ico('i-crane') }}<h3>Work that matters</h3><p>Hospitals, schools, public safety buildings and plants that serve your neighbors for decades.</p></div>
+<div class="perk">{{ ico('i-shield') }}<h3>Benefits from day one</h3><p>Medical, dental and vision coverage, paid parental leave and tuition support for degrees and certifications.</p></div>
+<div class="perk">{{ ico('i-map') }}<h3>Room to move</h3><p>Nine offices and six markets. Grow into a new market or region without changing companies.</p></div>
+<div class="perk">{{ ico('i-users') }}<h3>Craft careers</h3><p>Paid apprenticeships in carpentry, concrete and ironwork, with a path to foreman and superintendent.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec sec-alt" id="jobs" aria-labelledby="jb-h">
+<div class="wrap">
+{{ sechead('Open positions', 'A sample of current openings across our offices.', 'jb-h') }}
+<div class="bb-filters" style="grid-template-columns:2fr 1fr 1fr" data-jobfilter>
+<div class="fld"><label class="vh" for="jf-q">Search positions</label><input class="in" id="jf-q" type="search" placeholder="Search by title or skill" data-jf="q"></div>
+<div class="fld"><label class="vh" for="jf-d">Department</label><select class="in" id="jf-d" data-jf="d"><option value="all">All departments</option>{% for d in JOBS|map(attribute='d')|unique|sort %}<option>{{ d }}</option>{% endfor %}</select></div>
+<div class="fld"><label class="vh" for="jf-l">Location</label><select class="in" id="jf-l" data-jf="l"><option value="all">All locations</option>{% for l in JOBS|map(attribute='loc')|unique|sort %}<option>{{ l }}</option>{% endfor %}</select></div>
+</div>
+<p class="xcount" aria-live="polite" style="margin-top:12px"><strong data-jn>{{ JOBS|length }}</strong> positions</p>
+<div class="jobs">
+{% for j in JOBS %}
+<article class="job" data-d="{{ j.d }}" data-l="{{ j.loc }}" data-q="{{ (j.t + ' ' + j.x + ' ' + j.d)|lower }}">
+<div><h3>{{ j.t }}</h3><p>{{ j.x }}</p></div>
+<span class="loc">{{ ico('i-pin') }} {{ j.loc }}</span>
+<span class="dep">{{ j.d }} <span class="muted">· {{ j.type }}</span></span>
+<button type="button" class="btn btn-line btn-sm" data-apply="{{ j.t }} ({{ j.loc }})">Apply</button>
+</article>
+{% endfor %}
+</div>
+<div class="xempty" data-jempty hidden><p><strong>No positions match.</strong> Try another search or location.</p></div>
+</div>
+</section>
+
+<section class="sec" id="early" aria-labelledby="ec-h">
+<div class="wrap split">
+<div class="media media-wide">{{ img('crew-slab', '', '(max-width: 900px) 100vw, 50vw') }}</div>
+<div>
+<h2 id="ec-h">Early careers</h2>
+<p class="lead" style="margin-top:16px">Paid internships and co-ops for construction management, engineering and architecture students, with real responsibility on real projects.</p>
+<ul class="checks"><li>{{ ico('i-check') }}<span>Summer internships in all nine offices</span></li><li>{{ ico('i-check') }}<span>A mentor on your project team and a peer cohort across the company</span></li><li>{{ ico('i-check') }}<span>Most interns return as full-time project or field engineers</span></li></ul>
+<button type="button" class="btn" data-apply="Construction Management Intern, Summer 2027 (All offices)">Apply for an internship</button>
+</div>
+</div>
+</section>
+
+<dialog class="dlg" id="applydlg" aria-labelledby="applydlg-h">
+<form method="dialog" class="dlg-h"><div><h2 id="applydlg-h">Apply</h2><p data-apply-role></p></div><button class="dlg-x" value="cancel" aria-label="Close">{{ ico('i-close') }}</button></form>
+<form class="dlg-b form" data-applyform novalidate>
+<div class="grid2">
+<div class="fld"><label for="ap-name">Full name <span class="req" aria-hidden="true">*</span></label><input class="in" id="ap-name" name="name" required autocomplete="name"><span class="err" id="ap-name-e"></span></div>
+<div class="fld"><label for="ap-email">Email <span class="req" aria-hidden="true">*</span></label><input class="in" id="ap-email" name="email" type="email" required autocomplete="email"><span class="err" id="ap-email-e"></span></div>
+</div>
+<div class="grid2">
+<div class="fld"><label for="ap-phone">Phone</label><input class="in" id="ap-phone" name="phone" type="tel" autocomplete="tel"></div>
+<div class="fld"><label for="ap-yrs">Years of experience</label><select class="in" id="ap-yrs" name="yrs"><option>0–2</option><option>3–5</option><option>6–10</option><option>11–20</option><option>20+</option></select></div>
+</div>
+<div class="fld"><span class="lbl">Résumé <span class="req" aria-hidden="true">*</span></span>
+<label class="drop" data-drop>{{ ico('i-upload') }}<strong>Drop your résumé here or browse</strong><span>PDF or Word, up to 10 MB</span><input type="file" accept=".pdf,.doc,.docx" data-file="resume"></label>
+<ul class="files" data-files="resume"></ul><span class="err" id="ap-resume-e"></span></div>
+<div class="fld"><label for="ap-note">Anything else we should know?</label><textarea class="in" id="ap-note" name="note" rows="3"></textarea></div>
+<div class="note">{{ ico('i-info') }}<span>Concept site: nothing you enter or attach is sent or stored.</span></div>
+<div class="acts" style="margin-top:4px"><button class="btn" type="submit">Submit application</button></div>
+</form>
+</dialog>
+{% endblock %}

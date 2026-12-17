@@ -1,0 +1,47 @@
+{% macro ico(n, cls='') %}<svg class="ico {{ cls }}" aria-hidden="true"><use href="#{{ n }}"/></svg>{% endmacro %}
+
+{% macro arrow() %}<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>{% endmacro %}
+
+{% macro crumbs(items) %}<nav class="crumbs" aria-label="Breadcrumb"><ol>{% for label, href in items %}<li>{% if href %}<a href="{{ href }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}</li>{% endfor %}</ol></nav>{% endmacro %}
+
+{% macro sechead(title, lead='', id='', link=None, eyebrow='') %}
+<div class="sechead">
+<div>{% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}<h2{% if id %} id="{{ id }}"{% endif %}>{{ title }}</h2>{% if lead %}<p class="lead">{{ lead }}</p>{% endif %}</div>
+{% if link %}<a class="link" href="{{ link[1] }}">{{ link[0] }}{{ arrow() }}</a>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro phero(title, lead, image, crumbs_items, eyebrow='', pos='center', ctas=None, facts=None) %}
+<section class="phero">
+<div class="phero-media">{{ img(image, '', '100vw', lazy=False, pos=pos) }}</div>
+<div class="wrap phero-in">
+{{ crumbs(crumbs_items) }}
+{% if eyebrow %}<p class="eyebrow eyebrow-inv">{{ eyebrow }}</p>{% endif %}
+<h1>{{ title }}</h1>
+<p class="lead">{{ lead }}</p>
+{% if ctas %}<div class="acts">{% for label, href, cls in ctas %}<a class="btn {{ cls }}" href="{{ href }}">{{ label }}</a>{% endfor %}</div>{% endif %}
+</div>
+{% if facts %}<div class="wrap"><dl class="phero-facts">{% for v, l in facts %}<div><dt>{{ l }}</dt><dd class="tnum">{{ v }}</dd></div>{% endfor %}</dl></div>{% endif %}
+</section>
+{% endmacro %}
+
+{% macro pcard(p, size='', heading='h3') %}
+<article class="pcard {{ size }}" data-market="{{ p.market }}" data-delivery="{{ p.delivery }}" data-region="{{ p.region }}" data-status="{{ p.status }}">
+<a class="pcard-a" href="{{ root }}projects/{{ p.slug }}.html">
+<div class="pcard-img">{{ img(p.img, '', '(max-width: 700px) 100vw, 33vw') }}{% if p.status != 'Completed' %}<span class="tag tag-live">{{ p.status }}</span>{% endif %}</div>
+<div class="pcard-b">
+<p class="pcard-meta">{{ MARKET_NAMES[p.market] }} <span aria-hidden="true">·</span> {{ p.city }}, {{ p.st }}</p>
+<{{ heading }} class="pcard-t">{{ p.name }}</{{ heading }}>
+<dl class="pcard-facts"><div><dt>Delivery</dt><dd>{{ p.delivery }}</dd></div><div><dt>Value</dt><dd class="tnum">${{ p.value }}M</dd></div><div><dt>{{ 'Completed' if p.status == 'Completed' else 'Opening' }}</dt><dd class="tnum">{{ p.year if p.status == 'Completed' else p.opens }}</dd></div></dl>
+</div>
+</a>
+</article>
+{% endmacro %}
+
+{% macro faq(items, idp='faq') %}
+<div class="faq">{% for q, a in items %}<details id="{{ idp }}-{{ loop.index }}"><summary><span>{{ q }}</span>{{ ico('i-plus') }}</summary><p>{{ a }}</p></details>{% endfor %}</div>
+{% endmacro %}
+
+{% macro stats(items, cls='') %}
+<dl class="stats {{ cls }}">{% for v, l in items %}<div><dt>{{ l }}</dt><dd class="tnum">{{ v }}</dd></div>{% endfor %}</dl>
+{% endmacro %}

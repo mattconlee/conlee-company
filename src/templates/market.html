@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, sechead, phero, pcard, stats with context %}
+{% block main %}
+{{ phero(m.name + ' construction', m.short, m.img, [('Home', root + 'index.html'), ('Markets', root + 'markets.html'), (m.name, None)], eyebrow=m.sub, ctas=[('Talk with our ' + m.name|lower + ' team', root + 'contact.html#market=' + m.slug, ''), ('See our qualifications', root + 'qualifications.html', 'btn-ghost')]) }}
+
+<section class="sec">
+<div class="wrap split split-7-5">
+<div>
+<p class="lead" style="color:var(--ink);font-size:clamp(1.25rem,1.1rem + .6vw,1.5rem);line-height:1.5">{{ m.lead }}</p>
+{{ stats([m.stat] + MSTATS[m.slug]) }}
+</div>
+<div class="media media-tall">{{ img(m.img2, '', '(max-width: 900px) 100vw, 40vw') }}</div>
+</div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="dm-h">
+<div class="wrap">
+{{ sechead('What ' + m.name|lower + ' work demands', 'And how our teams plan for it from the first day of preconstruction.', 'dm-h') }}
+<div class="demands">{% for t, d in m.demands %}<div><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="ty-h">
+<div class="wrap split split-5-7">
+<div>
+<h2 id="ty-h">What we build</h2>
+<p class="lead" style="margin-top:16px">Building types our {{ m.name|lower }} teams have delivered in the last ten years.</p>
+<h3 style="margin:32px 0 14px;font-size:1.0625rem">Credentials and experience</h3>
+<ul class="checks" style="margin:0">{% for c in m.creds %}<li>{{ ico('i-award') }}<span>{{ c }}</span></li>{% endfor %}</ul>
+</div>
+<ul class="deliv">{% for t in m.types %}<li>{{ ico(m.icon) }}<span>{{ t }}</span></li>{% endfor %}</ul>
+</div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="pr-h">
+<div class="wrap">
+{{ sechead('Selected ' + m.name|lower + ' projects', '', 'pr-h', ('Explore ' + m.name|lower + ' projects', root + 'projects.html#market=' + m.slug)) }}
+<div class="pgrid">{% for slug in m.projects %}{{ pcard(PBY[slug]) }}{% endfor %}</div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="ct-h">
+<div class="wrap split">
+<div>
+<h2 id="ct-h">Talk with the people who would build your project</h2>
+<p class="lead" style="margin-top:16px">Our {{ m.name|lower }} leaders are available for early budget conversations, site walks and RFQ questions.</p>
+<div class="acts"><a class="btn" href="{{ root }}contact.html#market={{ m.slug }}">Start a conversation{{ arrow() }}</a></div>
+</div>
+<div style="display:grid;gap:12px">
+{% for n, t, o in MLEADS[m.slug] %}
+<div class="contact-card"><span class="avatar" aria-hidden="true">{{ n.split(' ')[0][0] }}{{ n.split(' ')[-1][0] }}</span><div><h3>{{ n }}</h3><p>{{ t }} <span aria-hidden="true">·</span> {{ o }}</p></div></div>
+{% endfor %}
+</div>
+</div>
+</section>
+
+<section class="sec sec-tight sec-alt" aria-labelledby="ot-h">
+<div class="wrap">
+<h2 id="ot-h" style="font-size:1.5rem;margin-bottom:20px">Other markets</h2>
+<div class="sib">{% for o in MARKETS if o.slug != m.slug %}<a href="{{ root }}markets/{{ o.slug }}.html">{{ ico(o.icon) }}{{ o.name }}</a>{% endfor %}</div>
+</div>
+</section>
+{% endblock %}

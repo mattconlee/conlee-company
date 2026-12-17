@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, sechead, phero, pcard with context %}
+{% block main %}
+{{ phero('Every delivery method, and the judgment to choose between them', 'We build under CM at-risk, design-build, progressive design-build and competitive lump sum. We self-perform the work that sets the pace, and we coordinate it all in the model before it is built in the field.', 'aerial-site', [('Home', root + 'index.html'), ('Services', None)], ctas=[('Compare delivery methods', root + 'delivery-methods.html', ''), ('Start a project', root + 'contact.html', 'btn-ghost')]) }}
+
+<section class="sec">
+<div class="wrap">
+{% for s in SERVICES %}
+<article class="split split-5-7 svc-row{{ ' rev' if loop.index is even }}" id="{{ s.slug }}">
+<div class="svc-row-b">
+{{ ico(s.icon, 'svc-i') }}
+<h2>{{ s.name }}</h2>
+<p class="lead" style="margin-top:16px">{{ s.lead }}</p>
+<ul class="dash" style="margin:24px 0 28px">{% for t, d in s.how[:3] %}<li><strong>{{ t }}.</strong> {{ d }}</li>{% endfor %}</ul>
+<a class="btn btn-line" href="services/{{ s.slug }}.html">{{ s.name }} in detail{{ arrow() }}</a>
+</div>
+<div class="media media-wide">{{ img(s.img, '', '(max-width: 900px) 100vw, 55vw') }}</div>
+</article>
+{% endfor %}
+</div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="cmp-h">
+<div class="wrap">
+{{ sechead('How the delivery methods compare', 'The right choice depends on how far design has progressed, how much risk the owner wants to carry and what procurement law allows.', 'cmp-h', ('Try the Delivery Method Advisor', 'delivery-methods.html')) }}
+{% include '_compare.html' %}
+</div>
+</section>
+{% endblock %}

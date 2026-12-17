@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow with context %}
+{% block main %}
+<section class="phero phero-plain nf">
+<div class="wrap phero-in">
+<div class="art-h">
+<p class="eyebrow">Error 404</p>
+<h1 style="font-size:clamp(2.25rem,1.4rem + 3vw,3.75rem)">We could not find that page</h1>
+<p class="lead" style="margin-top:20px">The page may have moved, or the address may have a typo. These are the places most people are looking for.</p>
+<div class="acts" style="margin-top:32px"><a class="btn btn-lg" href="{{ root }}index.html">Go to the home page{{ arrow() }}</a><a class="btn btn-lg btn-line" href="{{ root }}contact.html">Contact us</a></div>
+</div>
+</div>
+</section>
+<section class="sec" style="padding-top:40px">
+<div class="wrap">
+<ul class="nf-links">
+<li><a href="{{ root }}projects.html"><strong>Projects</strong><span>Case studies by market, delivery method and region</span></a></li>
+<li><a href="{{ root }}qualifications.html"><strong>Qualifications Room</strong><span>Safety, bonding, insurance, licensing and a tailored SOQ</span></a></li>
+<li><a href="{{ root }}bids.html"><strong>Bid board</strong><span>Open packages, pre-bid meetings and due dates</span></a></li>
+<li><a href="{{ root }}prequalification.html"><strong>Prequalification</strong><span>Apply to become a Conlee trade partner</span></a></li>
+<li><a href="{{ root }}careers.html"><strong>Careers</strong><span>Open positions in nine offices</span></a></li>
+<li><a href="{{ root }}locations.html"><strong>Locations</strong><span>Offices and licensing in 46 states and DC</span></a></li>
+</ul>
+</div>
+</section>
+{% endblock %}

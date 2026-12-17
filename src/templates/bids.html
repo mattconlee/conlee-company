@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, crumbs with context %}
+{% block main %}
+<section class="phero phero-plain">
+<div class="wrap phero-in">
+{{ crumbs([('Home', root + 'index.html'), ('Trade partners', root + 'trade-partners.html'), ('Bid board', None)]) }}
+<div class="bb-top">
+<div><h1>Bid board</h1><p class="lead">Open bid packages on current Conlee projects. Prequalified firms can submit an intent to bid, add due dates to their calendar and request documents from our plan room.</p></div>
+<div class="acts" style="margin:0"><a class="btn" href="prequalification.html">Get prequalified</a><button type="button" class="btn btn-line" data-alerts-open>{{ ico('i-mail') }}Bid alerts</button></div>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:clamp(32px,4vw,48px)" aria-label="Open bid packages">
+<div class="wrap" data-bidboard>
+<div class="note" data-pq-status style="margin-bottom:20px">{{ ico('i-info') }}<span>Intent to bid requires a Conlee prequalification ID. <a href="prequalification.html">Apply online</a> or enter your ID when you submit.</span></div>
+<div class="bb-filters">
+<div class="fld"><label class="vh" for="bf-q">Search bid packages</label><input class="in" id="bf-q" type="search" placeholder="Search project, trade, city or package number" data-bf="q"></div>
+<div class="fld"><label class="vh" for="bf-m">Market</label><select class="in" id="bf-m" data-bf="market"><option value="all">All markets</option>{% for m in BIDS|map(attribute='market')|unique|sort %}<option>{{ m }}</option>{% endfor %}</select></div>
+<div class="fld"><label class="vh" for="bf-d">CSI division</label><select class="in" id="bf-d" data-bf="div"><option value="all">All divisions</option>{% for k in BIDS|map(attribute='div')|unique|sort %}<option value="{{ k }}">{{ k }} {{ DIVISIONS[k] }}</option>{% endfor %}</select></div>
+<div class="fld"><label class="vh" for="bf-s">State</label><select class="in" id="bf-s" data-bf="st"><option value="all">All states</option>{% for s in BIDS|map(attribute='st')|unique|sort %}<option>{{ s }}</option>{% endfor %}</select></div>
+<div class="fld"><label class="vh" for="bf-st">Status</label><select class="in" id="bf-st" data-bf="status"><option value="all">Any status</option>{% for s in BIDS|map(attribute='status')|unique|sort %}<option>{{ s }}</option>{% endfor %}<option value="mine">My intents to bid</option></select></div>
+</div>
+<div class="bb-meta"><p style="margin:0" aria-live="polite"><strong class="tnum" data-bn>{{ BIDS|length }}</strong> open packages <button type="button" class="btn btn-quiet btn-sm" data-breset hidden>Clear filters</button></p><p style="margin:0">Times shown are local to each project.</p></div>
+<div class="bb" role="table" aria-label="Bid packages">
+<div class="bb-h" role="row"><span role="columnheader"><button type="button" data-sort="pkg">Package {{ ico('i-chev') }}</button></span><span role="columnheader">Project</span><span role="columnheader">Est. range</span><span role="columnheader"><button type="button" data-sort="due">Bids due {{ ico('i-chev') }}</button></span><span role="columnheader"><span class="vh">Actions</span></span></div>
+<div data-brows>
+{% for b in BIDS|sort(attribute='due') %}
+<div class="bb-r" role="row" id="{{ b.id }}" data-id="{{ b.id }}" data-market="{{ b.market }}" data-div="{{ b.div }}" data-st="{{ b.st }}" data-status="{{ b.status }}" data-due="{{ b.due }}" data-pkg="{{ b.pkg }}" data-q="{{ (b.pkg + ' ' + b.project + ' ' + b.city + ' ' + b.st + ' ' + b.id + ' ' + b.csi + ' ' + DIVISIONS[b.div] + ' ' + b.owner)|lower }}">
+<div class="bb-pkg" role="cell"><strong>{{ b.pkg }}</strong><span class="tnum">{{ b.id }} · CSI {{ b.csi }}</span></div>
+<div class="bb-prj" role="cell">{{ b.project }}<span>{{ b.city }}, {{ b.st }} · {{ b.delivery }}</span></div>
+<div class="bb-rng" role="cell">{{ b.range }}</div>
+<div class="bb-due" role="cell"><span><time datetime="{{ b.due }}" data-shift="{{ b.due }}" data-fmt="dt">{{ b.due|date(True) }}</time> {{ b.tz }}</span><span class="cd" data-countdown="{{ b.due }}" data-tz="{{ b.tz }}"></span>{% if b.status != 'Open' %}<span class="tag {{ 'tag-warn' if b.status == 'Closing soon' else ('tag-blue' if b.status == 'Addendum issued' else '') }}" style="margin-top:6px">{{ b.status }}</span>{% endif %}</div>
+<div class="bb-act" role="cell"><button type="button" class="btn btn-sm btn-line" data-bid="{{ b.id }}">Details</button></div>
+</div>
+{% endfor %}
+</div>
+<div class="bb-empty" data-bempty hidden><p><strong>No packages match these filters.</strong></p><button type="button" class="btn btn-quiet btn-sm" data-breset>Clear filters</button></div>
+</div>
+</div>
+</section>
+
+<dialog class="dlg dlg-wide" id="biddlg" aria-labelledby="biddlg-h">
+<form method="dialog" class="dlg-h"><div><p class="tnum" data-bd="id" style="margin:0 0 4px"></p><h2 id="biddlg-h" data-bd="pkg"></h2><p data-bd="project"></p></div><button class="dlg-x" value="cancel" aria-label="Close">{{ ico('i-close') }}</button></form>
+<div class="dlg-b">
+<p data-bd="scope" style="color:var(--ink)"></p>
+<dl class="dl-grid">
+<div><dt>Owner</dt><dd data-bd="owner"></dd></div>
+<div><dt>Delivery method</dt><dd data-bd="delivery"></dd></div>
+<div><dt>Bids due</dt><dd data-bd="due"></dd></div>
+<div><dt>Pre-bid meeting</dt><dd data-bd="prebid"></dd></div>
+<div><dt>Pre-bid location</dt><dd data-bd="prebid_loc"></dd></div>
+<div><dt>Last day for RFIs</dt><dd data-bd="rfi"></dd></div>
+<div><dt>Estimated range</dt><dd data-bd="range"></dd></div>
+<div><dt>Bonding</dt><dd data-bd="bond"></dd></div>
+<div><dt>Wage requirements</dt><dd data-bd="wage"></dd></div>
+<div><dt>Participation goals</dt><dd data-bd="goals"></dd></div>
+</dl>
+<h3 style="font-size:1rem;margin:4px 0 8px">Bid documents</h3>
+<ul class="files" data-bd="docs" style="margin-top:0"></ul>
+<h3 style="font-size:1rem;margin:24px 0 4px">Add to your calendar</h3>
+<div class="cal-acts"><button type="button" class="btn btn-sm btn-line" data-cal="due">{{ ico('i-cal') }}Bid due date</button><button type="button" class="btn btn-sm btn-line" data-cal="prebid">{{ ico('i-cal') }}Pre-bid meeting</button></div>
+<div data-calbox hidden style="margin:-8px 0 24px">
+<p class="small muted" style="margin-bottom:8px">Your calendar file is ready. If the download does not start, copy the event below into a new .ics file or your calendar.</p>
+<textarea class="copybox" readonly data-ics aria-label="Calendar event details"></textarea>
+<div class="cal-acts" style="margin:10px 0 0"><a class="btn btn-sm" data-icsdl download="conlee-bid.ics" href="#">{{ ico('i-download') }}Download .ics</a><button type="button" class="btn btn-sm btn-line" data-copy-ics>{{ ico('i-copy') }}Copy</button></div>
+</div>
+<div class="wz-sub" style="margin-top:8px" data-intent-wrap>
+<h3 style="font-size:1.125rem;margin-bottom:6px">Submit an intent to bid</h3>
+<p class="small muted">Lets the project team plan coverage and send addenda directly to you.</p>
+<form class="form" data-intent novalidate>
+<div class="grid3">
+<div class="fld"><label for="ib-id">Prequalification ID <span class="req" aria-hidden="true">*</span></label><input class="in tnum" id="ib-id" name="pqid" placeholder="CNL-26-00000" autocomplete="off" required><span class="hint">Format CNL-26-12345</span><span class="err" id="ib-id-e"></span></div>
+<div class="fld"><label for="ib-name">Estimator <span class="req" aria-hidden="true">*</span></label><input class="in" id="ib-name" name="name" required autocomplete="name"><span class="err" id="ib-name-e"></span></div>
+<div class="fld"><label for="ib-email">Email <span class="req" aria-hidden="true">*</span></label><input class="in" id="ib-email" name="email" type="email" required autocomplete="email"><span class="err" id="ib-email-e"></span></div>
+</div>
+<label class="opt"><input type="checkbox" name="prebid"><span class="box"></span><span>We plan to attend the pre-bid meeting</span></label>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Submit intent to bid</button><a class="btn btn-quiet" href="prequalification.html">Not prequalified yet?</a></div>
+</form>
+</div>
+<div class="note note-ok" data-intent-done hidden>{{ ico('i-check') }}<span data-intent-msg></span></div>
+</div>
+</dialog>
+
+<dialog class="dlg" id="alertdlg" aria-labelledby="alertdlg-h">
+<form method="dialog" class="dlg-h"><div><h2 id="alertdlg-h">Bid alerts</h2><p>Get an email when a package matching your trades and regions is posted.</p></div><button class="dlg-x" value="cancel" aria-label="Close">{{ ico('i-close') }}</button></form>
+<form class="dlg-b form" data-alertform novalidate>
+<fieldset><legend class="lbl" style="margin-bottom:10px">Trades</legend><div class="opts opts-2">{% for t in TRADES[:12] %}<label class="opt"><input type="checkbox" name="trade" value="{{ t }}"><span class="box"></span><span>{{ t }}</span></label>{% endfor %}</div></fieldset>
+<fieldset><legend class="lbl" style="margin-bottom:10px">Regions</legend><div class="opts opts-3">{% for r in REGIONS %}<label class="opt"><input type="checkbox" name="region" value="{{ r }}"><span class="box"></span><span>{{ r }}</span></label>{% endfor %}</div></fieldset>
+<div class="fld"><label for="al-email">Email <span class="req" aria-hidden="true">*</span></label><input class="in" id="al-email" name="email" type="email" required autocomplete="email"><span class="err" id="al-email-e"></span></div>
+<div class="note">{{ ico('i-info') }}<span>Concept site: nothing you enter here is sent or stored.</span></div>
+<div class="acts" style="margin-top:4px"><button class="btn" type="submit">Subscribe</button></div>
+</form>
+</dialog>
+{% endblock %}
+{% block data %}<script type="application/json" id="bid-data">{{ tojson(BIDS) }}</script>{% endblock %}

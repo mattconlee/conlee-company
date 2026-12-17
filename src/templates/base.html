@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="claude:search" content="{{ search }}">
+<meta name="description" content="{{ desc }}">
+<meta name="theme-color" content="#0A2342">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:image" content="https://construction.bigblueweb.com/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://construction.bigblueweb.com/{{ '' if path == 'index.html' else path }}">
+<meta property="og:site_name" content="The Conlee Company">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://construction.bigblueweb.com/{{ '' if path == 'index.html' else path }}">
+<meta property="og:type" content="website">
+<link rel="artifact-thumbnail" href="{{ root }}assets/img/og.jpg">
+<link rel="icon" href="{{ root }}assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ root }}assets/brand/apple-touch-icon.png">
+<link rel="preload" href="{{ root }}assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ root }}assets/css/site.css?v={{ ASSETV.css }}">
+{% block head %}{% endblock %}
+</head>
+<body class="{{ bodycls }}">
+<a class="skip" href="#main">Skip to content</a>
+{% include '_icons.html' %}
+<section class="demo" data-demo aria-label="Concept site notice"><div class="wrap demo-in"><p><strong>Concept site.</strong> The Conlee Company is a fictional company. Projects, people and figures are sample content. Photos: Unsplash.</p><button type="button" data-demo-x aria-label="Dismiss notice"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div></section>
+<aside class="util" aria-label="Quick links"><div class="wrap util-in">
+<p>Licensed in 46 states and DC <span aria-hidden="true">·</span> 9 offices <span aria-hidden="true">·</span> Employee-owned since 2009</p>
+<nav aria-label="Utility"><a href="{{ root }}bids.html">Bid board</a><a href="{{ root }}prequalification.html">Prequalify</a><a href="{{ root }}careers.html">Careers</a><a href="{{ root }}locations.html">Offices</a><a class="tnum" href="tel:+13175550162">{{ CO.phone }}</a></nav>
+</div></aside>
+<header class="hdr{% if overlay %} over{% endif %}" data-hdr>
+<div class="wrap hdr-in">
+<a class="brand" href="{{ root }}index.html" aria-label="The Conlee Company home">{{ logo_full|safe }}</a>
+<nav class="nav" aria-label="Primary"><ul>
+<li><button class="nav-a{% if nav=='services' %} on{% endif %}" type="button" data-mega aria-expanded="false" aria-controls="m-svc">Services<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+<div class="mega" id="m-svc"><div class="wrap mega-in">
+<div class="mega-grid">{% for s in SERVICES %}<a class="mega-a" href="{{ root }}services/{{ s.slug }}.html"><svg class="ico" aria-hidden="true"><use href="#{{ s.icon }}"/></svg><span><strong>{{ s.name }}</strong><small>{{ s.short }}</small></span></a>{% endfor %}</div>
+<aside class="mega-side"><p class="eyebrow">For owners choosing a delivery method</p><h3>CM at-risk, design-build or hard bid?</h3><p>Answer five questions and see which delivery method fits your project, with the tradeoffs explained.</p><a class="link" href="{{ root }}delivery-methods.html">Open the Delivery Method Advisor<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link" href="{{ root }}services.html">All services<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></aside>
+</div></div></li>
+<li><button class="nav-a{% if nav=='markets' %} on{% endif %}" type="button" data-mega aria-expanded="false" aria-controls="m-mkt">Markets<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+<div class="mega" id="m-mkt"><div class="wrap mega-in">
+<div class="mega-mk">{% for m in MARKETS %}<a class="mk-a" href="{{ root }}markets/{{ m.slug }}.html">{{ img(m.img, '', '220px', lazy=True) }}<span><strong>{{ m.name }}</strong><small>{{ m.sub }}</small></span></a>{% endfor %}</div>
+<aside class="mega-side"><p class="eyebrow">For owners writing an RFQ</p><h3>Our qualifications, ready before you ask.</h3><p>Safety record, bonding, insurance, licenses and key people in one place, with a downloadable statement of qualifications.</p><a class="link" href="{{ root }}qualifications.html">Visit the Qualifications Room<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link" href="{{ root }}markets.html">All markets<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></aside>
+</div></div></li>
+<li><a class="nav-a{% if nav=='projects' %} on{% endif %}" href="{{ root }}projects.html">Projects</a></li>
+<li><a class="nav-a{% if nav=='quals' %} on{% endif %}" href="{{ root }}qualifications.html">Qualifications</a></li>
+<li><button class="nav-a{% if nav=='company' %} on{% endif %}" type="button" data-mega aria-expanded="false" aria-controls="m-co">Company<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+<div class="mega" id="m-co"><div class="wrap mega-in">
+<div class="mega-grid mega-3">
+<a class="mega-a" href="{{ root }}about.html"><svg class="ico" aria-hidden="true"><use href="#i-crane"/></svg><span><strong>About Conlee</strong><small>64 years, 2,400 projects and 1,150 employee-owners.</small></span></a>
+<a class="mega-a" href="{{ root }}about.html#leadership"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span><strong>Leadership</strong><small>The people accountable for every project we build.</small></span></a>
+<a class="mega-a" href="{{ root }}safety.html"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span><strong>Safety</strong><small>A 0.58 EMR and a program built to prevent serious injuries.</small></span></a>
+<a class="mega-a" href="{{ root }}locations.html"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span><strong>Locations</strong><small>Nine offices and active licenses in 46 states.</small></span></a>
+<a class="mega-a" href="{{ root }}careers.html"><svg class="ico" aria-hidden="true"><use href="#i-brief"/></svg><span><strong>Careers</strong><small>Build with an employee-owned company.</small></span></a>
+<a class="mega-a" href="{{ root }}insights.html"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span><strong>Insights</strong><small>Field notes on delivery, cost and risk from our leaders.</small></span></a>
+</div>
+<aside class="mega-side"><p class="eyebrow">Brand standards</p><h3>The Conlee identity</h3><p>Logo files, colors, type and how the mark is drawn from a structural steel channel.</p><a class="link" href="{{ root }}brand.html">View brand standards<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></aside>
+</div></div></li>
+<li><button class="nav-a{% if nav=='partners' %} on{% endif %}" type="button" data-mega aria-expanded="false" aria-controls="m-tp">Trade partners<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+<div class="mega" id="m-tp"><div class="wrap mega-in">
+<div class="mega-grid mega-3">
+<a class="mega-a" href="{{ root }}trade-partners.html"><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg><span><strong>Working with Conlee</strong><small>Requirements, payment terms and how we award work.</small></span></a>
+<a class="mega-a" href="{{ root }}bids.html"><svg class="ico" aria-hidden="true"><use href="#i-gc"/></svg><span><strong>Bid board</strong><small>{{ BIDS|length }} open bid packages, pre-bid meetings and due dates.</small></span></a>
+<a class="mega-a" href="{{ root }}prequalification.html"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span><strong>Prequalification</strong><small>Apply online. Save and finish later. Decisions in about 10 business days.</small></span></a>
+<a class="mega-a" href="{{ root }}trade-partners.html#academy"><svg class="ico" aria-hidden="true"><use href="#i-school"/></svg><span><strong>Conlee Builders Academy</strong><small>Our mentor-protégé program for small and diverse firms.</small></span></a>
+</div>
+<aside class="mega-side"><p class="eyebrow">Next bid due</p><h3>{{ NEXTBID.pkg }}</h3><p>{{ NEXTBID.project }}, {{ NEXTBID.city }}, {{ NEXTBID.st }}. Due <time data-shift="{{ NEXTBID.due }}" data-fmt="dt">{{ NEXTBID.due|date(True) }}</time> {{ NEXTBID.tz }}.</p><a class="link" href="{{ root }}bids.html">Open the bid board<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></aside>
+</div></div></li>
+</ul></nav>
+<a class="btn btn-sm hdr-cta" href="{{ root }}contact.html">Start a project</a>
+<button class="burger" type="button" data-burger aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</div>
+</header>
+<div class="mnav" id="mnav" hidden>
+<div class="mnav-top"><a class="brand" href="{{ root }}index.html" aria-label="The Conlee Company home">{{ logo_full|safe }}</a><button class="mnav-x" type="button" data-mnav-x aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<details><summary>Services<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary><ul>{% for s in SERVICES %}<li><a href="{{ root }}services/{{ s.slug }}.html">{{ s.name }}</a></li>{% endfor %}<li><a href="{{ root }}delivery-methods.html">Delivery Method Advisor</a></li><li><a href="{{ root }}services.html">All services</a></li></ul></details>
+<details><summary>Markets<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary><ul>{% for m in MARKETS %}<li><a href="{{ root }}markets/{{ m.slug }}.html">{{ m.name }}</a></li>{% endfor %}<li><a href="{{ root }}markets.html">All markets</a></li></ul></details>
+<a class="mn" href="{{ root }}projects.html">Projects</a>
+<a class="mn" href="{{ root }}qualifications.html">Qualifications</a>
+<details><summary>Company<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary><ul><li><a href="{{ root }}about.html">About Conlee</a></li><li><a href="{{ root }}safety.html">Safety</a></li><li><a href="{{ root }}locations.html">Locations</a></li><li><a href="{{ root }}careers.html">Careers</a></li><li><a href="{{ root }}insights.html">Insights</a></li><li><a href="{{ root }}brand.html">Brand standards</a></li></ul></details>
+<details><summary>Trade partners<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary><ul><li><a href="{{ root }}trade-partners.html">Working with Conlee</a></li><li><a href="{{ root }}bids.html">Bid board</a></li><li><a href="{{ root }}prequalification.html">Prequalification</a></li></ul></details>
+<div class="mnav-foot"><a class="btn" href="{{ root }}contact.html">Start a project</a><p class="tnum">{{ CO.phone }}</p></div>
+</div>
+<main id="main" tabindex="-1">
+{% block main %}{% endblock %}
+</main>
+<footer class="ftr">
+{% if not nocta %}<section class="ftr-cta" aria-labelledby="ftr-cta-h"><svg class="ftr-mk" viewBox="0 0 88 100" aria-hidden="true"><path d="{{ mark_d }}"/></svg><div class="wrap ftr-cta-in">
+<div><h2 id="ftr-cta-h">Planning a project for 2027 or beyond?</h2><p>Talk with a preconstruction executive in the office nearest your site. We answer every inquiry within one business day.</p></div>
+<div class="acts"><a class="btn btn-lg" href="{{ root }}contact.html">Start a project<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-lg btn-line" href="{{ root }}qualifications.html">Review our qualifications</a></div>
+</div></section>{% endif %}
+<div class="wrap ftr-grid">
+<div class="ftr-brand"><a class="brand" href="{{ root }}index.html" aria-label="The Conlee Company home">{{ logo_full|safe }}</a>
+<p>National general contractor and construction manager. Employee-owned since 2009.</p>
+<address>320 N. Meridian Street, Suite 1400<br>Indianapolis, IN 46204</address>
+<a class="ftr-li" href="tel:+1{{ CO.phone|replace('(', '')|replace(') ', '')|replace('-', '') }}"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>{{ CO.phone }}</a></div>
+<nav aria-label="Services"><h3>Services</h3><ul>{% for s in SERVICES %}<li><a href="{{ root }}services/{{ s.slug }}.html">{{ s.name }}</a></li>{% endfor %}<li><a href="{{ root }}delivery-methods.html">Delivery Method Advisor</a></li></ul></nav>
+<nav aria-label="Markets"><h3>Markets</h3><ul>{% for m in MARKETS %}<li><a href="{{ root }}markets/{{ m.slug }}.html">{{ m.name }}</a></li>{% endfor %}<li><a href="{{ root }}projects.html">Projects</a></li></ul></nav>
+<nav aria-label="Company"><h3>Company</h3><ul><li><a href="{{ root }}about.html">About</a></li><li><a href="{{ root }}qualifications.html">Qualifications</a></li><li><a href="{{ root }}safety.html">Safety</a></li><li><a href="{{ root }}locations.html">Locations</a></li><li><a href="{{ root }}careers.html">Careers</a></li><li><a href="{{ root }}insights.html">Insights</a></li><li><a href="{{ root }}brand.html">Brand standards</a></li></ul></nav>
+<nav aria-label="Trade partners"><h3>Trade partners</h3><ul><li><a href="{{ root }}trade-partners.html">Working with Conlee</a></li><li><a href="{{ root }}bids.html">Bid board</a></li><li><a href="{{ root }}prequalification.html">Prequalification</a></li><li><a href="{{ root }}trade-partners.html#academy">Builders Academy</a></li><li><a href="{{ root }}contact.html">Contact</a></li></ul></nav>
+</div>
+<div class="wrap ftr-offices"><h3>Offices</h3><ul>{% for o in OFFICES %}<li><a href="{{ root }}locations.html#{{ o.id }}">{{ o.city }}, {{ o.st }}</a></li>{% endfor %}</ul></div>
+<div class="wrap ftr-base"><p>© 2026 The Conlee Company. All rights reserved. Equal opportunity employer.</p><p><a href="{{ root }}legal.html#privacy">Privacy</a><a href="{{ root }}legal.html#terms">Terms</a><a href="{{ root }}legal.html#accessibility">Accessibility</a><a href="https://bigblueweb.com/">Concept site by Big Blue Web Services</a></p></div>
+</footer>
+<div class="toast" data-toast hidden role="status"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span></span></div>
+{% block data %}{% endblock %}
+<script src="{{ root }}assets/js/site.js?v={{ ASSETV.js }}" defer></script>
+</body>
+</html>

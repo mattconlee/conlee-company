@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, sechead, phero, stats with context %}
+{% block main %}
+{{ phero('Builders since 1962. Owned by the people who do the work.', 'The Conlee Company started as a six-person concrete contractor in Indianapolis. Sixty-four years later, we are a national general contractor with 1,150 employee-owners, and we still self-perform the concrete.', 'cranes-sunset', [('Home', root + 'index.html'), ('About', None)], facts=[('1962', 'Founded in Indianapolis'), ('1,150', 'Employee-owners'), ('9', 'Offices'), ('2,400+', 'Projects completed')]) }}
+
+<section class="sec">
+<div class="wrap split split-7-5">
+<div class="prose">
+<p class="lead" style="color:var(--ink);font-size:clamp(1.25rem,1.1rem + .6vw,1.5rem);line-height:1.5">R.J. Conlee believed a builder should be able to do the hardest part of the job with their own hands. He started with concrete, then took on whole buildings, and never stopped self-performing the work that sets the pace.</p>
+<p>That belief still shapes the company. Our superintendents came up through the trades. Our preconstruction teams price work our own crews have built. And when an owner asks who is accountable, there is a single answer: the Conlee team on the project, backed by everyone in the company.</p>
+<p>Today we build hospitals, schools, plants, public buildings, federal facilities and data centers from nine offices. Most of our work comes from owners who have hired us before.</p>
+</div>
+<div class="media media-tall">{{ img('steel-frame', '', '(max-width: 900px) 100vw, 40vw') }}</div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="esop-h">
+<div class="wrap band-grid">
+<div>
+<h2 id="esop-h">Employee-owned since 2009</h2>
+<p class="lead">Every full-time Conlee employee owns part of the company through our employee stock ownership plan. For our clients, that means the people on your project have a personal stake in how it turns out.</p>
+</div>
+{{ stats([('100%', 'Owned by our employees'), ('17', 'Years as an ESOP'), ('6.4 yrs', 'Average project manager tenure'), ('91%', 'Employee retention, 2025')], 'stats-inv') }}
+</div>
+</section>
+
+<section class="sec" aria-labelledby="hw-h">
+<div class="wrap split split-5-7">
+<div><h2 id="hw-h">How we work</h2><p class="lead" style="margin-top:16px">Four habits we expect of everyone at Conlee, from the CEO to the newest project engineer.</p></div>
+<div class="values">
+<div><h3>Tell owners the truth early</h3><p>Bad news does not improve with age. We raise cost and schedule risks the day we see them, along with a way to solve them.</p></div>
+<div><h3>Plan with the people who do the work</h3><p>Foremen and trade partners build the schedule with us. Commitments made by the people doing the work are commitments kept.</p></div>
+<div><h3>Keep the books open</h3><p>Owners see every bid, every cost and every contingency dollar. Savings go back to the owner.</p></div>
+<div><h3>Finish what we start</h3><p>Closeout, commissioning and warranty get the same attention as groundbreaking. The last ten percent is where reputations are made.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="hs-h">
+<div class="wrap split split-5-7">
+<div><h2 id="hs-h">Our history</h2><p class="lead" style="margin-top:16px">Six decades of steady growth, one market and one office at a time.</p></div>
+<ol class="tline">{% for y, t in TIMELINE %}<li><span class="y">{{ y }}</span><p>{{ t }}</p></li>{% endfor %}</ol>
+</div>
+</section>
+
+<section class="sec" id="leadership" aria-labelledby="ld-h">
+<div class="wrap">
+{{ sechead('Leadership', 'The executives accountable for every project we build. Each one started their career on a jobsite.', 'ld-h') }}
+<div class="leaders">{% for l in LEADERS %}<article class="leader"><div class="leader-h"><span class="avatar" aria-hidden="true">{{ l.n.split(' ')[0][0] }}{{ l.n.split(' ')[-1][0] }}</span><div><h3>{{ l.n }}</h3><p class="t">{{ l.t }}</p></div></div><p>{{ l.b }}</p><span class="yrs">{{ l.y }} years with Conlee</span></article>{% endfor %}</div>
+</div>
+</section>
+{% endblock %}

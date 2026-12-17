@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, crumbs with context %}
+{% block main %}
+<section class="phero phero-plain">
+<div class="wrap phero-in">
+{{ crumbs([('Home', root + 'index.html'), ('Insights', None)]) }}
+<h1>Insights</h1>
+<p class="lead">Practical notes for owners and their project teams on delivery methods, cost, safety and risk, written by the Conlee leaders who manage them.</p>
+</div>
+</section>
+<section class="sec" style="padding-top:clamp(32px,4vw,56px)">
+<div class="wrap">
+<div class="ilist">
+{% for a in INSIGHTS %}
+<article class="irow"><a href="insights/{{ a.slug }}.html">{{ img(a.img, '', '(max-width: 760px) 100vw, 320px') }}<div><p class="icard-meta">{{ a.cat }} <span aria-hidden="true">·</span> {{ a.date }} <span aria-hidden="true">·</span> {{ a.mins }} min read</p><h2>{{ a.t }}</h2><p>{{ a.d }}</p><p class="muted small" style="margin-top:12px">{{ a.by }}</p></div></a></article>
+{% endfor %}
+</div>
+</div>
+</section>
+{% endblock %}

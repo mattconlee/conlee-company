@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, crumbs with context %}
+{% macro f(id, label, type='text', req=False, hint='', ph='', ac='', extra='', pre='') %}
+<div class="fld"><label for="pq-{{ id }}">{{ label }}{% if req %} <span class="req" aria-hidden="true">*</span>{% endif %}</label>{% if pre %}<div class="in-pre"><span aria-hidden="true">{{ pre }}</span>{% endif %}<input class="in" id="pq-{{ id }}" name="{{ id }}" type="{{ type }}"{% if req %} required data-req="{{ label }}"{% endif %}{% if ph %} placeholder="{{ ph }}"{% endif %}{% if ac %} autocomplete="{{ ac }}"{% endif %} {{ extra|safe }}>{% if pre %}</div>{% endif %}{% if hint %}<span class="hint">{{ hint }}</span>{% endif %}<span class="err" id="pq-{{ id }}-e"></span></div>
+{% endmacro %}
+{% macro sel(id, label, opts, req=False, hint='') %}
+<div class="fld"><label for="pq-{{ id }}">{{ label }}{% if req %} <span class="req" aria-hidden="true">*</span>{% endif %}</label><select class="in" id="pq-{{ id }}" name="{{ id }}"{% if req %} required data-req="{{ label }}"{% endif %}><option value="">Select</option>{% for o in opts %}<option>{{ o }}</option>{% endfor %}</select>{% if hint %}<span class="hint">{{ hint }}</span>{% endif %}<span class="err" id="pq-{{ id }}-e"></span></div>
+{% endmacro %}
+{% macro money(id, label, req=False, hint='') %}{{ f(id, label, 'text', req, hint, '0', '', 'inputmode="numeric" data-money', '$') }}{% endmacro %}
+{% block main %}
+<section class="phero phero-plain">
+<div class="wrap phero-in">
+{{ crumbs([('Home', root + 'index.html'), ('Trade partners', root + 'trade-partners.html'), ('Prequalification', None)]) }}
+<h1>Trade partner prequalification</h1>
+<p class="lead">Eight short sections. Your progress saves automatically on this device, so you can stop and finish later. Have your OSHA 300A logs, EMR letter, financial statements and certificate of insurance at hand.</p>
+</div>
+</section>
+
+<section class="sec" style="padding-top:clamp(32px,4vw,48px)">
+<div class="wrap">
+<div class="note" data-pq-resume hidden style="margin-bottom:24px;align-items:center;flex-wrap:wrap">{{ ico('i-save') }}<span style="flex:1;min-width:220px" data-pq-resume-t></span><span style="display:flex;gap:8px"><button type="button" class="btn btn-sm" data-pq-continue>Continue</button><button type="button" class="btn btn-sm btn-line" data-pq-restart>Start over</button></span></div>
+<div class="wz" data-pq>
+<aside class="wz-side">
+<ol class="wz-steps" data-pq-steps>
+{% for s in ['Company', 'Trades and coverage', 'Safety', 'Financial and bonding', 'Insurance', 'Certifications', 'References and documents', 'Review and submit'] %}
+<li><button type="button" data-goto="{{ loop.index0 }}"><span class="dotn">{{ loop.index }}</span><span class="lbl">{{ s }}</span></button></li>
+{% endfor %}
+</ol>
+<div class="wz-prog"><span><strong class="tnum" data-pq-pct>0%</strong> complete</span><div class="meter"><i data-pq-bar style="width:0;background:var(--blue)"></i></div></div>
+<button type="button" class="btn btn-line btn-sm" data-pq-sample>{{ ico('i-plus') }}Load a sample company</button>
+<p class="small muted" style="margin:0">Concept site: nothing is sent. Answers are kept only in this browser so you can resume.</p>
+</aside>
+
+<div class="wz-card">
+<form data-pq-form novalidate>
+<section class="wz-panel" data-step="0" aria-labelledby="st0-h">
+<h2 id="st0-h" tabindex="-1">Company information</h2>
+<p class="hint">Tell us who you are. We use this to set up your firm in our system.</p>
+<div class="form">
+<div class="grid2">{{ f('legal', 'Legal company name', req=True, ac='organization') }}{{ f('dba', 'Doing business as', hint='If different from legal name') }}</div>
+<div class="grid3">{{ f('fein', 'Federal tax ID (FEIN)', req=True, ph='12-3456789', extra='inputmode="numeric" data-fein') }}{{ f('founded', 'Year founded', 'text', True, '', '1998', '', 'inputmode="numeric" maxlength="4" data-year') }}{{ sel('entity', 'Entity type', ['Corporation', 'S corporation', 'LLC', 'Partnership', 'Sole proprietorship'], True) }}</div>
+{{ f('addr', 'Street address', req=True, ac='street-address') }}
+<div class="grid3">{{ f('city', 'City', req=True, ac='address-level2') }}{{ sel('state', 'State', STATES|map(attribute='ab')|list, True) }}{{ f('zip', 'ZIP code', req=True, ac='postal-code', extra='inputmode="numeric" maxlength="10"') }}</div>
+<h3 class="wz-sub">Primary contact</h3>
+<div class="grid2">{{ f('cname', 'Name', req=True, ac='name') }}{{ f('ctitle', 'Title', ac='organization-title') }}</div>
+<div class="grid2">{{ f('cemail', 'Email', 'email', True, ac='email') }}{{ f('cphone', 'Phone', 'tel', True, ac='tel') }}</div>
+<div class="grid3">{{ f('web', 'Website', 'url', ph='https://') }}{{ f('emps', 'Employees', 'text', False, '', '0', '', 'inputmode="numeric"') }}{{ sel('labor', 'Labor affiliation', ['Union', 'Open shop', 'Both (double-breasted)']) }}</div>
+</div>
+</section>
+
+<section class="wz-panel" data-step="1" aria-labelledby="st1-h" hidden>
+<h2 id="st1-h" tabindex="-1">Trades and coverage</h2>
+<p class="hint">Choose every trade you self-perform. Bid invitations are matched to these trades and regions.</p>
+<fieldset data-group-req="trades" data-req-label="At least one trade"><legend class="lbl" style="margin-bottom:10px">Trades <span class="req" aria-hidden="true">*</span></legend>
+<div class="opts opts-3">{% for t in TRADES %}<label class="opt"><input type="checkbox" name="trades" value="{{ t }}"><span class="box"></span><span>{{ t }}</span></label>{% endfor %}</div>
+<span class="err" id="pq-trades-e"></span></fieldset>
+<fieldset data-group-req="regions" data-req-label="At least one region" style="margin-top:28px"><legend class="lbl" style="margin-bottom:10px">Regions you serve <span class="req" aria-hidden="true">*</span></legend>
+<div class="opts opts-3">{% for r in REGIONS %}<label class="opt"><input type="checkbox" name="regions" value="{{ r }}"><span class="box"></span><span>{{ r }}</span></label>{% endfor %}</div>
+<span class="err" id="pq-regions-e"></span></fieldset>
+<div class="form" style="margin-top:28px">
+<div class="grid3">{{ money('largest', 'Largest contract completed', True) }}{{ sel('typical', 'Typical contract size', ['Under $250K', '$250K – $1M', '$1M – $5M', '$5M – $20M', 'Over $20M'], True) }}{{ f('selfpct', 'Work self-performed (%)', 'text', False, '', '80', '', 'inputmode="numeric" maxlength="3"') }}</div>
+{{ f('licenses', 'Contractor licenses', hint='State and license number, for example: IN 12345, OH 67890') }}
+</div>
+</section>
+
+<section class="wz-panel" data-step="2" aria-labelledby="st2-h" hidden>
+<h2 id="st2-h" tabindex="-1">Safety</h2>
+<p class="hint">Enter three years of data from your EMR letter and OSHA 300A summaries. Your incident rates are calculated as you type.</p>
+<div class="tbl-wrap yrs-tbl">
+<table class="tbl"><caption class="vh">Safety data by year</caption>
+<thead><tr><th scope="col">&nbsp;</th>{% for y in [2023, 2024, 2025] %}<th scope="col" class="num">{{ y }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for k, l, h in [('emr', 'EMR', '0.85'), ('hrs', 'Hours worked', '250000'), ('rec', 'Recordable cases', '2'), ('dart', 'DART cases', '1')] %}
+<tr><th scope="row"><label for="pq-{{ k }}23">{{ l }}</label>{% if k != 'emr' %}<span class="muted small" style="display:block;font-weight:400">{{ {'hrs': 'OSHA 300A, line K', 'rec': 'Total of columns G–J', 'dart': 'Columns H + I'}[k] }}</span>{% endif %}</th>
+{% for y in ['23', '24', '25'] %}<td><input class="in tnum" id="pq-{{ k }}{{ y }}" name="{{ k }}{{ y }}" inputmode="decimal" placeholder="{{ h }}" aria-label="{{ l }} 20{{ y }}" data-safety{% if y == '25' and k in ['emr', 'hrs', 'rec'] %} required data-req="{{ l }} 2025"{% endif %}></td>{% endfor %}</tr>
+{% endfor %}
+</tbody></table></div>
+<dl class="calc" aria-live="polite">
+<div><dt>3-year average EMR</dt><dd data-c="emr">–</dd><span class="flag" data-cf="emr"></span></div>
+<div><dt>3-year TRIR</dt><dd data-c="trir">–</dd><span class="flag" data-cf="trir"></span></div>
+<div><dt>3-year DART rate</dt><dd data-c="dart">–</dd><span class="flag" data-cf="dart"></span></div>
+</dl>
+<p class="small muted" style="margin-top:10px">TRIR = recordable cases × 200,000 ÷ hours worked. DART = DART cases × 200,000 ÷ hours worked. For reference, the construction industry TRIR is about 2.3 (BLS, 2023).</p>
+<div class="form" style="margin-top:20px">
+<div class="grid3">{{ f('fatal', 'Fatalities, last 3 years', 'text', True, '', '0', '', 'inputmode="numeric"') }}{{ f('cites', 'Serious or willful OSHA citations, last 3 years', 'text', True, '', '0', '', 'inputmode="numeric"') }}{{ sel('program', 'Written safety program', ['Yes, updated within 12 months', 'Yes, older than 12 months', 'No'], True) }}</div>
+<div class="grid2">{{ f('sname', 'Safety contact') }}{{ f('semail', 'Safety contact email', 'email') }}</div>
+</div>
+</section>
+
+<section class="wz-panel" data-step="3" aria-labelledby="st3-h" hidden>
+<h2 id="st3-h" tabindex="-1">Financial and bonding</h2>
+<p class="hint">Financial information is reviewed only by our trade partner and finance teams and is never shared with owners or other firms.</p>
+<div class="form">
+<div class="grid3">{{ money('rev23', 'Revenue, 2023') }}{{ money('rev24', 'Revenue, 2024') }}{{ money('rev25', 'Revenue, 2025', True) }}</div>
+<div class="grid3">{{ money('backlog', 'Current backlog', True) }}{{ money('wc', 'Working capital', True, 'Current assets minus current liabilities') }}{{ sel('stmt', 'Financial statement type', ['Audited', 'Reviewed', 'Compiled', 'Internal'], True) }}</div>
+<h3 class="wz-sub">Bonding</h3>
+<div class="grid2">{{ f('surety', 'Surety company') }}{{ f('agent', 'Surety agent and phone') }}</div>
+<div class="grid2">{{ money('bsingle', 'Single-project bonding limit') }}{{ money('bagg', 'Aggregate bonding limit') }}</div>
+<div class="note" data-limit-note>{{ ico('i-chart') }}<span data-limit>Enter revenue and working capital to see an indicative single-subcontract limit.</span></div>
+</div>
+</section>
+
+<section class="wz-panel" data-step="4" aria-labelledby="st4-h" hidden>
+<h2 id="st4-h" tabindex="-1">Insurance</h2>
+<p class="hint">Enter the limits on your current certificate of insurance. We compare them with Conlee minimums as you go.</p>
+<div class="form">
+<div class="grid2">{{ money('gl_occ', 'General liability, each occurrence', True) }}{{ money('gl_agg', 'General liability, aggregate', True) }}</div>
+<div class="grid2">{{ money('umb', 'Umbrella or excess', True) }}{{ money('auto', 'Automobile liability', True) }}</div>
+<div class="grid3">{{ money('el', "Employer's liability", True) }}{{ sel('am', 'Carrier A.M. Best rating', ['A++', 'A+', 'A', 'A-', 'B++ or lower']) }}{{ f('exp', 'Policy expiration', 'date', True) }}</div>
+</div>
+<ul class="checks" data-ins style="margin-top:28px"></ul>
+</section>
+
+<section class="wz-panel" data-step="5" aria-labelledby="st5-h" hidden>
+<h2 id="st5-h" tabindex="-1">Certifications and diversity</h2>
+<p class="hint">Optional, but it helps us include your firm in outreach for projects with participation goals.</p>
+<fieldset><legend class="lbl" style="margin-bottom:10px">Certifications held</legend>
+<div class="opts opts-4">{% for c in ['MBE', 'WBE', 'DBE', 'SBE', 'VOSB', 'SDVOSB', 'HUBZone', 'SBA 8(a)', 'LGBTBE', 'DOBE', 'ESB', 'None'] %}<label class="opt"><input type="checkbox" name="certs" value="{{ c }}"><span class="box"></span><span>{{ c }}</span></label>{% endfor %}</div></fieldset>
+<div class="form" style="margin-top:24px">
+<div class="grid3">{{ f('agency', 'Certifying agency') }}{{ f('certno', 'Certificate number') }}{{ f('certexp', 'Expiration', 'date') }}</div>
+<div class="grid2">{{ sel('appr', 'Registered apprenticeship program', ['Yes', 'No', 'Through union affiliation']) }}{{ sel('qa', 'Written quality control program', ['Yes', 'No']) }}</div>
+</div>
+</section>
+
+<section class="wz-panel" data-step="6" aria-labelledby="st6-h" hidden>
+<h2 id="st6-h" tabindex="-1">References and documents</h2>
+<p class="hint">Two recent commercial projects with a contact who can speak to your work, plus supporting documents.</p>
+{% for i in [1, 2] %}
+<h3 class="wz-sub"{% if loop.first %} style="border:0;padding-top:0;margin-top:0"{% endif %}>Reference {{ i }}</h3>
+<div class="form">
+<div class="grid2">{{ f('r' ~ i ~ 'proj', 'Project name', req=True) }}{{ f('r' ~ i ~ 'gc', 'General contractor or owner', req=True) }}</div>
+<div class="grid3">{{ f('r' ~ i ~ 'contact', 'Contact name', req=True) }}{{ f('r' ~ i ~ 'phone', 'Contact phone or email', req=True) }}{{ money('r' ~ i ~ 'val', 'Your contract value') }}</div>
+</div>
+{% endfor %}
+<h3 class="wz-sub">Documents</h3>
+<p class="small muted" style="margin-top:-6px">Files stay in this browser tab and are not uploaded. File names are remembered if you resume later.</p>
+<div class="grid2" style="margin-top:12px">
+{% for k, l, r in [('w9', 'W-9', True), ('coi', 'Certificate of insurance', True), ('emrl', 'EMR letter from your carrier', True), ('osha', 'OSHA 300A summaries, 3 years', True), ('fin', 'Financial statements', False), ('sman', 'Safety manual', False)] %}
+<div class="fld"><span class="lbl">{{ l }}{% if r %} <span class="req" aria-hidden="true">*</span>{% endif %}</span>
+<label class="drop" data-drop>{{ ico('i-upload') }}<strong>Drop file or browse</strong><span>PDF, up to 25 MB</span><input type="file" accept=".pdf,.jpg,.png,.xlsx,.docx" data-file="{{ k }}"{% if r %} data-req-file="{{ l }}"{% endif %} multiple></label>
+<ul class="files" data-files="{{ k }}"></ul><span class="err" id="pq-file-{{ k }}-e"></span></div>
+{% endfor %}
+</div>
+</section>
+
+<section class="wz-panel" data-step="7" aria-labelledby="st7-h" hidden>
+<h2 id="st7-h" tabindex="-1">Review and submit</h2>
+<p class="hint">Check your answers. Select Edit to change a section.</p>
+<div class="review" data-review></div>
+<div class="form" style="margin-top:28px">
+<label class="opt"><input type="checkbox" name="certify" data-certify><span class="box"></span><span>I certify that the information in this application is true and complete, and I authorize The Conlee Company to verify it with the references, surety and insurers listed.</span></label>
+<span class="err" id="pq-certify-e"></span>
+<div class="grid2">{{ f('sig', 'Your name', req=True, ac='name') }}{{ f('sigtitle', 'Title', req=True, ac='organization-title') }}</div>
+</div>
+</section>
+</form>
+
+<section class="wz-panel done-card" data-pq-done hidden aria-labelledby="done-h">
+<div class="badge">{{ ico('i-check') }}</div>
+<h2 id="done-h" tabindex="-1">Application received</h2>
+<p class="lead" style="margin:0 auto">Thank you. Our trade partner team will review your application and respond within about 10 business days.</p>
+<p class="cid tnum" data-pq-id></p>
+<p class="small muted" style="margin-top:-6px">Your prequalification ID. Use it to submit intents to bid on the bid board.</p>
+<p style="margin:-4px 0 0"><button type="button" class="btn btn-line btn-sm" data-pq-copy>{{ ico('i-copy') }}Copy ID</button></p>
+<div class="limit" data-pq-summary></div>
+<div class="acts" style="justify-content:center"><a class="btn" href="bids.html">Go to the bid board{{ arrow() }}</a><button type="button" class="btn btn-line" data-pq-new>Start a new application</button></div>
+</section>
+
+<div class="wz-f" data-pq-foot>
+<span class="saved" data-pq-saved aria-live="polite"></span>
+<div class="right"><button type="button" class="btn btn-line" data-pq-back>{{ ico('i-arrow-l') }}Back</button><button type="button" class="btn" data-pq-next>Continue{{ arrow() }}</button></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+{% endblock %}
+{% block data %}<script type="application/json" id="pq-sample">{{ tojson(PQSAMPLE) }}</script>{% endblock %}

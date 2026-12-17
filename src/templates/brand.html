@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, sechead, crumbs with context %}
+{% block main %}
+<section class="phero phero-plain">
+<div class="wrap phero-in">
+{{ crumbs([('Home', root + 'index.html'), ('Company', root + 'about.html'), ('Brand standards', None)]) }}
+<h1>Brand standards</h1>
+<p class="lead">How the Conlee identity is built and how to use it: the mark, the logo, color, type, photography and the places our name appears, from jobsite signs to hard hats.</p>
+<div class="subnav"><a class="chip" href="#mark">The mark</a><a class="chip" href="#logo">Logo</a><a class="chip" href="#space">Clear space</a><a class="chip" href="#color">Color</a><a class="chip" href="#type">Typography</a><a class="chip" href="#photo">Photography</a><a class="chip" href="#apps">Applications</a><a class="chip" href="#voice">Voice</a></div>
+</div>
+</section>
+
+<section class="sec" id="mark" aria-labelledby="mark-h">
+<div class="wrap anat">
+<div>
+<h2 id="mark-h">The mark is a steel channel</h2>
+<p class="lead" style="margin-top:16px">The Conlee mark is drawn from an American Standard channel, the C-shaped structural steel section found in nearly every building we construct. It reads as a C for Conlee and as a piece of the structure itself.</p>
+<p>Its proportions follow the real section. The flanges carry the 1:6 inside slope rolled into every American Standard channel, and a small fillet joins flange to web, just as it does at the mill. Nothing in the mark is decorative.</p>
+<ul class="dash" style="margin-top:20px"><li>Height to width: 100 to 88</li><li>Flange thickness: 15% of height, at the toe</li><li>Web thickness: 27% of width</li><li>Inside flange slope: 1 in 6</li></ul>
+</div>
+<div class="qcard" style="padding:clamp(20px,4vw,48px)">
+<svg viewBox="-60 -30 240 170" role="img" aria-label="Construction drawing of the Conlee mark showing its height, width, flange thickness, web thickness and 1 to 6 flange slope">
+<path class="shape" d="{{ mark_d }}"/>
+<path class="dim" d="M-18 0 H-6 M-18 100 H-6 M-12 0 V100"/><text class="dimt" x="-16" y="54" text-anchor="end">100</text>
+<path class="dim" d="M0 118 V130 M88 118 V130 M0 124 H88"/><text class="dimt" x="44" y="140" text-anchor="middle">88</text>
+<path class="dim" d="M96 0 H110 M96 15 H110 M104 0 V15"/><text class="dimt" x="114" y="11">15 flange</text>
+<path class="dim" d="M0 -10 V-20 M27 -10 V-20 M0 -15 H27"/><text class="dimt" x="31" y="-12">27 web</text>
+<path class="dim" d="M40 25.2 L64 29.2" style="stroke-dasharray:2 2"/><text class="dimt" x="66" y="40">1:6 slope</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="sec sec-alt" id="logo" aria-labelledby="logo-h">
+<div class="wrap">
+{{ sechead('The logo', 'The full lockup pairs the mark with the company name in Mona Sans: CONLEE set wide and heavy, THE and COMPANY lighter, so the name reads first. Use the full lockup wherever space allows.', 'logo-h') }}
+<div class="logo-stage">{{ logo_full|safe }}</div>
+<div class="lcap"><span>Primary logo, full color</span><a href="assets/brand/conlee-logo.svg">SVG file</a></div>
+<div class="lvars">
+<div><div class="logo-stage dark">{{ logo_full|safe }}</div><div class="lcap"><span>Reverse, on navy</span><a href="assets/brand/conlee-logo-reverse.svg">SVG file</a></div></div>
+<div><div class="logo-stage">{{ logo_short|safe }}</div><div class="lcap"><span>Short lockup, for small spaces</span><a href="assets/brand/conlee-short.svg">SVG file</a></div></div>
+<div><div class="logo-stage gray"><svg class="mk" viewBox="0 0 88 100" aria-hidden="true"><path d="{{ mark_d }}"/></svg></div><div class="lcap"><span>Mark, for icons and equipment</span><a href="assets/brand/conlee-mark.svg">SVG file</a></div></div>
+<div><div class="logo-stage mono">{{ logo_full|safe }}</div><div class="lcap"><span>One color, navy</span><a href="assets/brand/conlee-logo-navy.svg">SVG file</a></div></div>
+<div><div class="logo-stage dark mono">{{ logo_full|safe }}</div><div class="lcap"><span>One color, white</span><a href="assets/brand/conlee-logo-white.svg">SVG file</a></div></div>
+<div><div class="logo-stage dark"><svg viewBox="0 0 100 100" style="width:72px" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#1F5BFF"/><g transform="translate(25.36 22) scale(.56)"><path fill="#fff" d="{{ mark_d }}"/></g></svg></div><div class="lcap"><span>App and favicon tile</span><a href="assets/brand/favicon.svg">SVG file</a></div></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="space" aria-labelledby="space-h">
+<div class="wrap split">
+<div>
+<h2 id="space-h">Clear space and minimum size</h2>
+<p class="lead" style="margin-top:16px">Keep clear space around the logo equal to the height of the C in CONLEE. Nothing else, including other logos, text or the edge of a photo, should enter it.</p>
+<div class="tbl-wrap" style="margin-top:24px"><table class="tbl"><thead><tr><th scope="col">Version</th><th scope="col" class="num">Screen</th><th scope="col" class="num">Print</th></tr></thead><tbody>
+<tr><th scope="row">Full lockup</th><td class="num">160 px wide</td><td class="num">1.5 in wide</td></tr>
+<tr><th scope="row">Short lockup</th><td class="num">80 px wide</td><td class="num">0.75 in wide</td></tr>
+<tr><th scope="row">Mark</th><td class="num">16 px tall</td><td class="num">0.2 in tall</td></tr></tbody></table></div>
+</div>
+<div class="qcard" style="padding:clamp(20px,3vw,36px)">
+{% set fw, fh = brand_dims.full %}
+<svg viewBox="{{ -fh * 0.5 - 10 }} {{ -fh * 0.5 - 10 }} {{ fw + fh + 20 }} {{ fh * 2 + 20 }}" role="img" aria-label="The full logo surrounded by a clear-space zone equal to the height of the letter C">
+<rect x="{{ -fh * 0.5 }}" y="{{ -fh * 0.5 }}" width="{{ fw + fh }}" height="{{ fh * 2 }}" fill="none" stroke="var(--blue)" stroke-dasharray="10 8" stroke-width="3"/>
+<rect x="0" y="0" width="{{ fw }}" height="{{ fh }}" fill="none" stroke="var(--g-300)" stroke-width="2"/>
+<g style="color:var(--ink)">{{ logo_at('full', 0, 0, fw, 'currentColor', '#1F5BFF') }}</g>
+<path d="M{{ fw + 10 }} 0 H{{ fw + fh * 0.5 }}" stroke="var(--blue)" stroke-width="3"/>
+<text x="{{ fw + fh * 0.25 + 5 }}" y="-14" text-anchor="middle" style="font-size:34px;fill:var(--blue);font-weight:640">C</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="sec sec-alt" id="color" aria-labelledby="color-h">
+<div class="wrap">
+{{ sechead('Color', 'Navy carries the brand. Blue is used sparingly, for the mark, for actions and for the single most important number on a page. Grays and white do the rest.', 'color-h') }}
+<div class="swatches">
+{% for n, hex, rgb, cmyk, pms, txt, use in [('Conlee Navy', '#0A2342', '10 35 66', '100 86 38 40', '282 C', '#fff', 'Primary. Headlines, bands, signage fields.'), ('Steel Blue', '#1F5BFF', '31 91 255', '82 64 0 0', '2728 C', '#fff', 'Accent. The mark, buttons, key figures.'), ('Structural Gray', '#687588', '104 117 136', '45 30 15 25', '431 C', '#fff', 'Secondary text, rules, captions.'), ('White', '#FFFFFF', '255 255 255', '0 0 0 0', '–', '#0A2342', 'Backgrounds and reversed type.')] %}
+<div class="sw"><div class="sw-c" style="background:{{ hex }};color:{{ txt }}{% if hex == '#FFFFFF' %};border-bottom:1px solid var(--line){% endif %}">{{ n }}</div>
+<div class="sw-b"><strong>{{ n }}</strong>HEX <button type="button" data-copy="{{ hex }}" aria-label="Copy {{ hex }}">{{ hex }}</button><br>RGB {{ rgb }}<br>CMYK {{ cmyk }}<br>Pantone {{ pms }}<p class="muted" style="margin:8px 0 0;line-height:1.45">{{ use }}</p></div></div>
+{% endfor %}
+</div>
+<div class="grays" aria-label="Gray scale">{% for k, hex in [('25', '#F8F9FB'), ('50', '#F3F5F8'), ('100', '#E8ECF1'), ('200', '#D6DDE6'), ('300', '#B8C2CF'), ('400', '#8F9BAB'), ('500', '#687588'), ('700', '#384354'), ('900', '#141B26')] %}<div style="background:{{ hex }};color:{{ '#0A2342' if loop.index < 7 else '#fff' }}">Gray {{ k }}<br>{{ hex }}</div>{% endfor %}</div>
+<div class="qgrid" style="margin-top:24px">
+<div class="qcard"><span class="v tnum">60 · 30 · 10</span><h3>Proportion</h3><p>Roughly 60% navy and white fields, 30% grays and photography, 10% blue.</p></div>
+<div class="qcard"><span class="v tnum">15.8:1</span><h3>White on navy</h3><p>Passes WCAG AAA for text of any size.</p></div>
+<div class="qcard"><span class="v tnum">5.3:1</span><h3>Blue on white</h3><p>Passes WCAG AA for body text and links.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="type" aria-labelledby="type-h">
+<div class="wrap">
+{{ sechead('Typography', 'One family, Mona Sans, used across its width and weight axes. Wide and heavy for the name and big numbers; normal width for reading.', 'type-h') }}
+<div class="spec"><span class="k">Display<br>Width 125, weight 860</span><span class="s" style="font-size:clamp(2.5rem,6vw,5rem);font-stretch:125%;font-weight:860;letter-spacing:-.02em;line-height:1">CONLEE</span></div>
+<div class="spec"><span class="k">Headline<br>Width 110, weight 700</span><span class="s" style="font-size:clamp(1.75rem,3.5vw,2.75rem);font-stretch:110%;font-weight:700;letter-spacing:-.022em;line-height:1.1">Nine offices, licensed in 46 states</span></div>
+<div class="spec"><span class="k">Figures<br>Width 118, weight 720</span><span class="s tnum" style="font-size:clamp(2rem,4vw,3rem);font-stretch:118%;font-weight:720;letter-spacing:-.03em;line-height:1">$1.2B &nbsp;0.58 &nbsp;97%</span></div>
+<div class="spec"><span class="k">Body<br>Width 100, weight 400</span><span class="s" style="font-size:1.125rem;line-height:1.6;font-weight:400;color:var(--text)">Under CM at-risk, we join your team during design, help shape the budget and schedule, then commit to a guaranteed maximum price and take on the risk of delivering it.</span></div>
+<div class="spec"><span class="k">Labels<br>Width 104, weight 600, sentence case</span><span class="s" style="font-size:.9375rem;font-stretch:104%;font-weight:600">Pre-bid meeting · Bids due · Delivery method</span></div>
+</div>
+</section>
+
+<section class="sec sec-alt" id="photo" aria-labelledby="photo-h">
+<div class="wrap">
+{{ sechead('Photography', 'Show real work at real scale. Favor structure, light and finished buildings in use. People appear in correct PPE, doing actual work.', 'photo-h') }}
+<div class="pgrid">
+{% for i, t, d in [('hero-night', 'Scale and light', 'Structures at dusk and night, lit from within. The building is the subject.'), ('concrete-cols', 'The work itself', 'Formwork, rebar, steel and concrete, photographed plainly and in focus.'), ('hc-exterior', 'Buildings in use', 'Finished projects with their communities: patients, students, staff.')] %}
+<figure class="pcard" style="margin:0"><div class="pcard-img">{{ img(i, '', '(max-width: 700px) 100vw, 33vw') }}</div><figcaption class="pcard-b"><h3 class="pcard-t" style="margin-bottom:6px">{{ t }}</h3><p style="margin:0;font-size:.9375rem">{{ d }}</p></figcaption></figure>
+{% endfor %}
+</div>
+</div>
+</section>
+
+<section class="sec" id="apps" aria-labelledby="apps-h">
+<div class="wrap">
+{{ sechead('Applications', 'The identity on a jobsite sign, a hard hat and a business card.', 'apps-h') }}
+<div class="mock">
+<div>
+<svg viewBox="0 0 800 520" role="img" aria-label="Jobsite sign mockup: navy panel with the reversed Conlee logo, project name, owner and architect, and a blue safety band">
+<rect width="800" height="520" fill="#C9D3DE"/><rect y="400" width="800" height="120" fill="#AEB9C5"/>
+<rect x="138" y="372" width="18" height="140" fill="#6B7787"/><rect x="644" y="372" width="18" height="140" fill="#6B7787"/>
+<rect x="60" y="40" width="680" height="340" fill="#fff"/>
+<rect x="60" y="40" width="680" height="120" fill="#0A2342"/>
+{{ logo_at('full', 96, 82, 420, '#fff', '#1F5BFF') }}
+<text x="96" y="208" style="font-size:15px;font-weight:600;fill:#687588">Construction manager</text>
+<text x="96" y="246" style="font-size:31px;font-weight:720;font-stretch:110%;letter-spacing:-.4px;fill:#0A2342">Riverside Middle School Replacement</text>
+<text x="96" y="284" style="font-size:15px;fill:#384354">Owner: Noble Valley Schools</text>
+<text x="96" y="306" style="font-size:15px;fill:#384354">Opening August 2028</text>
+<rect x="60" y="330" width="680" height="50" fill="#1F5BFF"/>
+<text x="96" y="361" style="font-size:16px;font-weight:620;fill:#fff">All visitors must check in at the field office · (317) 555-0162</text>
+</svg>
+</div>
+<div class="mock-sm">
+<div>
+<svg viewBox="0 0 400 230" role="img" aria-label="Hard hat mockup: white hard hat with the blue Conlee mark">
+<defs><linearGradient id="hh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#DCE2EA"/></linearGradient></defs>
+<rect width="400" height="230" fill="#E8ECF1"/>
+<ellipse cx="200" cy="196" rx="150" ry="12" fill="#C3CCD7"/>
+<path d="M82 176 C82 102 134 52 204 52 C276 52 322 104 324 170 L352 178 C360 181 357 190 346 190 L64 190 C52 190 50 182 58 178 Z" fill="url(#hh)" stroke="#B8C2CF" stroke-width="1.5"/>
+<path d="M150 64 C176 56 232 56 258 64 L252 176 L156 176 Z" fill="#fff" opacity=".7"/>
+<path d="M204 54 V174" stroke="#D6DDE6" stroke-width="2"/>
+{{ mark_at(186, 104, 40, '#1F5BFF') }}
+</svg>
+</div>
+<div>
+<svg viewBox="0 0 400 230" role="img" aria-label="Business card mockup: navy front with the reversed logo and a white back with contact details">
+<rect width="400" height="230" fill="#E8ECF1"/>
+<g transform="translate(22 34) rotate(-4)"><rect width="196" height="112" rx="4" fill="#0A2342"/>{{ mark_at(146, 46, 76, '#13335F') }}{{ logo_at('full', 16, 24, 150, '#fff', '#1F5BFF') }}</g>
+<g transform="translate(192 92) rotate(3)"><rect width="196" height="112" rx="4" fill="#fff" stroke="#D6DDE6"/>{{ mark_at(16, 16, 18, '#1F5BFF') }}
+<text x="16" y="58" style="font-size:12px;font-weight:700;font-stretch:108%;fill:#0A2342">Priya Raman</text>
+<text x="16" y="72" style="font-size:8px;fill:#687588">VP, VDC &amp; Innovation</text>
+<text x="16" y="92" style="font-size:7.5px;fill:#384354">(317) 555-0162 · build@conleeco.example</text>
+<text x="16" y="102" style="font-size:7.5px;fill:#384354">320 N. Meridian St., Indianapolis, IN</text></g>
+</svg>
+</div>
+</div>
+</div>
+<h3 style="margin:48px 0 16px;font-size:1.25rem">Please don't</h3>
+<div class="dodont">
+<div class="dd"><div class="dd-v"><span style="display:block;width:100%;transform:scaleX(1.35);transform-origin:left;color:var(--navy)">{{ logo_full|safe }}</span></div><p>{{ ico('i-close') }}Stretch or condense the logo</p></div>
+<div class="dd"><div class="dd-v" style="color:#0A2342;--mark:#0A2342"><span style="display:block;width:100%" class="dd-recolor">{{ logo_full|safe }}</span></div><p>{{ ico('i-close') }}Recolor the mark outside the palette</p></div>
+<div class="dd"><div class="dd-v"><span style="display:block;width:100%;transform:rotate(-8deg);color:var(--navy)">{{ logo_full|safe }}</span></div><p>{{ ico('i-close') }}Rotate or set the logo on an angle</p></div>
+<div class="dd"><div class="dd-v" style="background:url({{ root }}assets/img/aerial-urban-800.webp) center/cover"><span style="display:block;width:100%;color:#0A2342">{{ logo_full|safe }}</span></div><p>{{ ico('i-close') }}Place it on busy photography</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec sec-alt" id="voice" aria-labelledby="voice-h">
+<div class="wrap split split-5-7">
+<div><h2 id="voice-h">Voice</h2><p class="lead" style="margin-top:16px">We write the way a good superintendent talks: plainly, specifically and without exaggeration.</p></div>
+<div class="values">
+<div><h3>Specific over superlative</h3><p>"41 days early to substantial completion" instead of "world-class results."</p></div>
+<div><h3>Source every figure</h3><p>Industry comparisons name their source and year. Our own figures say how they are measured.</p></div>
+<div><h3>Sentence case</h3><p>Headings, buttons and labels use sentence case. Never all capitals, except in the logo itself.</p></div>
+<div><h3>The owner's language</h3><p>Use the terms owners use, like GMP, ICRA and EMR, and explain them the first time they appear.</p></div>
+</div>
+</div>
+</section>
+{% endblock %}

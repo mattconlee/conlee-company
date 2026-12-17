@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, crumbs, stats with context %}
+{% block main %}
+<section class="phero phero-plain no-print">
+<div class="wrap phero-in" style="padding-bottom:clamp(28px,3vw,40px)">
+{{ crumbs([('Home', root + 'index.html'), ('Qualifications', root + 'qualifications.html'), ('Statement of qualifications', None)]) }}
+<h1 style="font-size:clamp(2rem,1.4rem + 2.2vw,3rem)">Build a statement of qualifications</h1>
+<p class="lead">Choose a market and the projects that matter to your selection committee. The document below updates as you go. Print it or save it as a PDF, or copy a link to share it.</p>
+</div>
+</section>
+
+<div class="soq-tools" data-soq-tools>
+<div class="wrap soq-tools-in">
+<div class="fld"><label for="soq-for">Prepared for</label><input class="in" id="soq-for" placeholder="Owner or organization" autocomplete="organization" data-soq="for"></div>
+<div class="fld"><label for="soq-mkt">Market focus</label><select class="in" id="soq-mkt" data-soq="market"><option value="all">All markets</option>{% for m in MARKETS %}<option value="{{ m.slug }}">{{ m.name }}</option>{% endfor %}</select></div>
+<div class="fld soq-pf"><span class="lbl" id="soq-p-l">Projects to include</span><div class="soq-picks" role="group" aria-labelledby="soq-p-l" data-soq-picks>{% for p in P %}<button type="button" class="chip" data-p="{{ p.slug }}" data-m="{{ p.market }}" aria-pressed="false">{{ p.name.split(',')[0] }}</button>{% endfor %}</div></div>
+<div class="fld soq-act"><button type="button" class="btn" data-soq-print>{{ ico('i-print') }}Print or save PDF</button><button type="button" class="btn btn-line" data-soq-link>{{ ico('i-copy') }}Copy link</button></div>
+</div>
+</div>
+
+<article class="doc" aria-label="Statement of qualifications">
+<header class="doc-cover">
+<svg class="mkbg" viewBox="0 0 88 100" aria-hidden="true"><path d="{{ mark_d }}"/></svg>
+{{ logo_full|safe }}
+<p style="font-weight:600;color:#8EAEFF;margin-bottom:10px">Statement of qualifications</p>
+<h2 class="doc-title" data-soq-title>National general contractor and construction manager</h2>
+<p class="for" data-soq-for-out hidden></p>
+<p style="margin-top:28px;font-size:.9375rem" class="tnum">December 2026 · Indianapolis, Indiana</p>
+</header>
+
+<section class="doc-sec">
+<h2>Company overview</h2>
+<p data-soq-lead>The Conlee Company is a national general contractor and construction manager founded in 1962 and employee-owned since 2009. From nine offices, we deliver healthcare, education, industrial, government, federal and mission critical projects in 46 states, under construction management at-risk, design-build and competitive lump-sum contracts.</p>
+{% for m in MARKETS %}<p data-soq-mlead="{{ m.slug }}" hidden>{{ m.lead }}</p>{% endfor %}
+{{ stats([(CO.volume, 'Annual volume, 2025'), (CO.backlog, 'Backlog'), ('1,150', 'Employee-owners'), ('46', 'States licensed, plus DC')]) }}
+</section>
+
+<section class="doc-sec">
+<h2>Safety</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Year</th><th scope="col" class="num">Hours worked</th><th scope="col" class="num">EMR</th><th scope="col" class="num">TRIR</th><th scope="col" class="num">DART</th></tr></thead>
+<tbody>{% for r in (SAFETY|reverse|list)[:3] %}<tr><th scope="row">{{ r.y }}</th><td class="num">{{ r.hrs }}</td><td class="num">{{ r.emr }}</td><td class="num">{{ '%.2f'|format(r.trir) }}</td><td class="num">{{ '%.2f'|format(r.dart) }}</td></tr>{% endfor %}</tbody></table></div>
+<p style="margin-top:12px;font-size:.875rem;color:var(--g-500)">Construction industry TRIR: about 2.3 (U.S. Bureau of Labor Statistics, 2023).</p>
+</section>
+
+<section class="doc-sec">
+<h2>Bonding and insurance</h2>
+<dl class="kv"><div><dt>Single-project bonding</dt><dd>{{ CO.bond_single }}</dd></div><div><dt>Aggregate bonding</dt><dd>{{ CO.bond_agg }}</dd></div><div><dt>Umbrella liability</dt><dd>$100M</dd></div></dl>
+<p style="font-size:.9375rem">Surety rated A+ (XV) by A.M. Best. Professional liability of $10 million for design-build, contractor's pollution liability of $10 million and an enrolled subcontractor default insurance program.</p>
+</section>
+
+<section class="doc-sec">
+<h2>Key personnel</h2>
+<div class="doc-leaders">{% for l in LEADERS %}<div><h3>{{ l.n }}</h3><p>{{ l.t }} · {{ l.y }} years with Conlee</p></div>{% endfor %}</div>
+</section>
+
+<section class="doc-sec">
+<h2>Selected projects</h2>
+<p class="muted small" data-soq-none>Select projects above to add them to this statement.</p>
+{% for p in P %}
+<div class="doc-proj" data-soq-p="{{ p.slug }}" hidden>
+{{ img(p.img, '', '200px') }}
+<div><h3>{{ p.name }}</h3><p class="m">{{ p.client }} · {{ p.city }}, {{ p.st }} · {{ p.delivery }} · ${{ p.value }}M · {{ p.sf }} · {{ p.year if p.status == 'Completed' else 'Opening ' + p.opens }}</p><p>{{ p.summary }}</p>
+<p style="margin-top:8px;font-size:.875rem"><strong>Results:</strong> {% for v, l in p.results %}{{ v }} {{ l }}{{ '; ' if not loop.last else '.' }}{% endfor %}</p></div>
+</div>
+{% endfor %}
+</section>
+
+<section class="doc-sec">
+<h2>Contact</h2>
+<p>Andre Whitfield, Executive Vice President, Preconstruction<br>The Conlee Company · 320 N. Meridian Street, Suite 1400, Indianapolis, IN 46204<br><span class="tnum">{{ CO.phone }}</span> · {{ CO.email }}</p>
+</section>
+</article>
+<p class="wrap muted small no-print" style="text-align:center;margin-bottom:56px" data-soq-hint>Tip: use your browser's Print command (Ctrl+P or Cmd+P) and choose "Save as PDF".</p>
+{% endblock %}

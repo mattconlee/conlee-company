@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, arrow, sechead, phero, pcard, faq, stats with context %}
+{% block main %}
+{{ phero(s.name, s.short, s.img, [('Home', root + 'index.html'), ('Services', root + 'services.html'), (s.name, None)], ctas=[('Talk with our team', root + 'contact.html', ''), ('Delivery Method Advisor', root + 'delivery-methods.html', 'btn-ghost')]) }}
+
+<section class="sec">
+<div class="wrap split split-7-5">
+<div>
+<p class="lead" style="color:var(--ink);font-size:clamp(1.25rem,1.1rem + .6vw,1.5rem);line-height:1.5">{{ s.lead }}</p>
+{{ stats(s.metrics) }}
+</div>
+<aside class="qcard" style="padding:28px">
+<h2 style="font-size:1.25rem;margin-bottom:16px">When it fits</h2>
+<ul class="checks" style="margin:0">{% for w in s.when %}<li>{{ ico('i-check') }}<span>{{ w }}</span></li>{% endfor %}</ul>
+</aside>
+</div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="how-h">
+<div class="wrap split split-5-7">
+<div>
+<h2 id="how-h">How we deliver it</h2>
+<p class="lead" style="margin-top:16px">The same disciplined process on every project, run by people who have done it many times before.</p>
+<div class="media media-tall" style="margin-top:32px">{{ img(s.img2, '', '(max-width: 900px) 100vw, 40vw') }}</div>
+</div>
+<ol class="steps">{% for t, d in s.how %}<li><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}</ol>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="dl-h">
+<div class="wrap split split-5-7">
+<div><h2 id="dl-h">What you receive</h2><p class="lead" style="margin-top:16px">Clear deliverables, so you always know where the project stands and what comes next.</p></div>
+<ul class="deliv">{% for d in s.deliver %}<li>{{ ico('i-doc') }}<span>{{ d }}</span></li>{% endfor %}</ul>
+</div>
+</section>
+
+<section class="sec sec-alt" aria-labelledby="pr-h">
+<div class="wrap">
+{{ sechead('Projects delivered this way', '', 'pr-h', ('All projects', root + 'projects.html')) }}
+<div class="pgrid">{% for slug in s.projects %}{{ pcard(PBY[slug]) }}{% endfor %}</div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="fq-h">
+<div class="wrap split split-5-7">
+<div><h2 id="fq-h">Questions owners ask</h2><p class="lead" style="margin-top:16px">Have another question? Our preconstruction leaders answer them every day.</p><a class="link" href="{{ root }}contact.html">Ask us directly{{ arrow() }}</a></div>
+{{ faq(s.faqs) }}
+</div>
+</section>
+
+<section class="sec sec-tight sec-alt" aria-labelledby="ot-h">
+<div class="wrap">
+<h2 id="ot-h" style="font-size:1.5rem;margin-bottom:20px">Other services</h2>
+<div class="sib">{% for o in SERVICES if o.slug != s.slug %}<a href="{{ root }}services/{{ o.slug }}.html">{{ ico(o.icon) }}{{ o.name }}</a>{% endfor %}</div>
+</div>
+</section>
+{% endblock %}
